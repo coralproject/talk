@@ -349,6 +349,13 @@
     "whatwg-fetch": "^3.4.0"
   },
   "pnpm": {
+    "packageExtensions": {
+      "@mapbox/node-pre-gyp@1.0.10": {
+        "dependencies": {
+          "node-gyp": "10.0.1"
+        }
+      }
+    },
     "overrides": {
       "@babel/traverse": "7.23.2",
       "@grpc/grpc-js": "1.13.6",
@@ -400,6 +407,9 @@
       "ws@5": "5.2.5",
       "ws@6": "6.2.4",
       "ws@7": "7.5.11"
+    },
+    "patchedDependencies": {
+      "@mapbox/node-pre-gyp@1.0.10": "patches/@mapbox__node-pre-gyp@1.0.10.patch"
     }
   },
   "dependencies-pins-documentation": {

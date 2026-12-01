@@ -56,6 +56,13 @@ overrides:
   ws@6: 6.2.4
   ws@7: 7.5.11
 
+packageExtensionsChecksum: 532b6fe6e1535811c141f598935caaa7
+
+patchedDependencies:
+  '@mapbox/node-pre-gyp@1.0.10':
+    hash: pli53owou6g5uy3gejpprmxs2m
+    path: patches/@mapbox__node-pre-gyp@1.0.10.patch
+
 dependencies:
   '@ampproject/toolbox-cache-url':
     specifier: ^2.9.0
@@ -3270,7 +3277,7 @@ packages:
       lodash: 4.18.0
     dev: false
 
-  /@mapbox/node-pre-gyp@1.0.10:
+  /@mapbox/node-pre-gyp@1.0.10(patch_hash=pli53owou6g5uy3gejpprmxs2m):
     resolution: {integrity: sha512-4ySo4CjzStuprMwk35H5pPbkymjv1SF3jGLj6rAHp/xT/RF7TL7bd9CTm1xDY49K2qF7jmR/g7k+SkLETP6opA==}
     hasBin: true
     dependencies:
@@ -3278,6 +3285,7 @@ packages:
       https-proxy-agent: 5.0.1
       make-dir: 3.1.0
       node-fetch: 2.7.0
+      node-gyp: 10.0.1
       nopt: 5.0.0
       npmlog: 5.0.1
       rimraf: 3.0.2
@@ -3287,6 +3295,7 @@ packages:
       - encoding
       - supports-color
     dev: false
+    patched: true
 
   /@metascraper/helpers@5.22.5:
     resolution: {integrity: sha512-83/KzYjojNIXc+eqMeU+Wlbg8KUlO4tp5yzz5nbvX5AmYManR48WkfH+iTSOt1d5g6/KDycT2na4HbKF8o8IlA==}
@@ -17365,7 +17374,7 @@ packages:
     engines: {node: '>=10.4.1'}
     requiresBuild: true
     dependencies:
-      '@mapbox/node-pre-gyp': 1.0.10
+      '@mapbox/node-pre-gyp': 1.0.10(patch_hash=pli53owou6g5uy3gejpprmxs2m)
       bindings: 1.5.0
       delay: 5.0.0
       findit2: 2.2.3
