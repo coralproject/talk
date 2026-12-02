@@ -20,7 +20,7 @@ Built with ❤️ by Coral by [Vox Media](https://product.voxmedia.com/).
 - MongoDB ^8.0.3
 - Redis ^3.2
 - NodeJS ^24.15.0
-- PNPM ^8.0
+- PNPM 10.34.9
 
 ## Running
 

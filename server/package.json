@@ -13,7 +13,7 @@
   },
   "engines": {
     "node": "^24.15.0",
-    "pnpm": "8.14.3"
+    "pnpm": "10.34.9"
   },
   "bugs": "https://github.com/coralproject/talk/issues",
   "contributors": [
@@ -371,7 +371,16 @@
     },
     "patchedDependencies": {
       "emailjs@3.8.1": "patches/emailjs@3.8.1.patch"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "re2",
+      "pprof",
+      "mongodb-memory-server",
+      "redis-memory-server",
+      "protobufjs",
+      "@apollo/protobufjs",
+      "msgpackr-extract"
+    ]
   },
   "dependencies-pins-documentation": {
     "ts-node-dev@1.0.0-pre.44": [
@@ -461,5 +470,6 @@
     "Chrome >= 54",
     "not OperaMini all",
     "not dead"
-  ]
+  ],
+  "packageManager": "pnpm@10.34.9"
 }

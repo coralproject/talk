@@ -13,7 +13,7 @@
   },
   "engines": {
     "node": "^24.15.0",
-    "pnpm": "8.14.3"
+    "pnpm": "10.34.9"
   },
   "bugs": "https://github.com/coralproject/talk/issues",
   "contributors": [
@@ -324,7 +324,11 @@
     },
     "patchedDependencies": {
       "relay-compiler-language-typescript@12.0.3": "patches/relay-compiler-language-typescript@12.0.3.patch"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "re2",
+      "msgpackr-extract"
+    ]
   },
   "dependencies-pins-documentation": {
     "react-final-form@6.3.0": [
@@ -399,5 +403,6 @@
     "Chrome >= 54",
     "not OperaMini all",
     "not dead"
-  ]
+  ],
+  "packageManager": "pnpm@10.34.9"
 }

@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "engines": {
-    "node": "^24.15.0"
+    "node": "^24.15.0",
+    "pnpm": "10.34.9"
   },
   "scripts": {
     "build": "tsc --project tsconfig.json",
@@ -52,7 +53,11 @@
     "url-regex-safe": "^2.0.2"
   },
   "pnpm": {
-    "overrides": {}
+    "overrides": {},
+    "onlyBuiltDependencies": [
+      "re2"
+    ]
   },
-  "dependencies-pins-documentation": {}
+  "dependencies-pins-documentation": {},
+  "packageManager": "pnpm@10.34.9"
 }

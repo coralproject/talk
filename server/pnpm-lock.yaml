@@ -25,11 +25,11 @@ overrides:
   underscore: 1.13.8
   ws@7: 7.5.11
 
-packageExtensionsChecksum: 155e88c7c604eaf85389758faa7fd8ab
+packageExtensionsChecksum: sha256-4VE+7SQX0Y3/+3wnlh79lzkfBT4kJhXpU82Csc2JUPU=
 
 patchedDependencies:
   emailjs@3.8.1:
-    hash: 4s7lzovbuycls4qp3o3ghtjeou
+    hash: 8603078d378af16ce28c981f6dfc7b806e22a79723b19913edf0a01dbd4e4488
     path: patches/emailjs@3.8.1.patch
 
 importers:
@@ -50,7 +50,7 @@ importers:
         version: 0.7.0
       '@google-cloud/profiler':
         specifier: ^8.2.1
-        version: 8.2.1
+        version: 8.2.1(encoding@0.1.13)
       '@graphql-tools/schema':
         specifier: ^6.2.4
         version: 6.2.4(graphql@14.6.0)
@@ -86,19 +86,19 @@ importers:
         version: 6.0.0
       apollo-cache-control:
         specifier: ^0.11.3
-        version: 0.11.3(graphql@14.6.0)
+        version: 0.11.3(encoding@0.1.13)(graphql@14.6.0)
       apollo-server-caching:
         specifier: ^0.5.2
         version: 0.5.2
       apollo-server-express:
         specifier: ^2.18.1
-        version: 2.18.1(graphql@14.6.0)
+        version: 2.18.1(encoding@0.1.13)(graphql@14.6.0)
       apollo-server-plugin-base:
         specifier: ^0.10.1
-        version: 0.10.1(graphql@14.6.0)
+        version: 0.10.1(encoding@0.1.13)(graphql@14.6.0)
       apollo-server-plugin-response-cache:
         specifier: ^0.5.5
-        version: 0.5.5(graphql@14.6.0)
+        version: 0.5.5(encoding@0.1.13)(graphql@14.6.0)
       archiver:
         specifier: ^3.1.1
         version: 3.1.1
@@ -128,7 +128,7 @@ importers:
         version: 1.0.0-rc.3
       consolidate:
         specifier: 0.14.0
-        version: 0.14.0(babel-core@7.0.0-bridge.0)(lodash@4.18.0)(nunjucks@3.2.1)(react-dom@18.2.0)(react@18.2.0)
+        version: 0.14.0(babel-core@7.0.0-bridge.0(@babel/core@7.22.20))(handlebars@4.7.10)(lodash@4.18.0)(nunjucks@3.2.1)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(underscore@1.13.8)
       content-security-policy-builder:
         specifier: ^2.1.0
         version: 2.1.0
@@ -167,7 +167,7 @@ importers:
         version: 8.2.0
       emailjs:
         specifier: ^3.8.1
-        version: 3.8.1(patch_hash=4s7lzovbuycls4qp3o3ghtjeou)(typescript@5.9.3)
+        version: 3.8.1(patch_hash=8603078d378af16ce28c981f6dfc7b806e22a79723b19913edf0a01dbd4e4488)(typescript@5.9.3)
       env-rewrite:
         specifier: ^1.0.2
         version: 1.0.2
@@ -188,13 +188,13 @@ importers:
         version: 14.6.0
       graphql-config:
         specifier: ^3.2.0
-        version: 3.4.1(@types/node@24.19.4)(graphql@14.6.0)(typescript@5.9.3)
+        version: 3.4.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)(typescript@5.9.3)
       graphql-fields:
         specifier: 2.0.3
         version: 2.0.3
       graphql-redis-subscriptions:
         specifier: ^2.2.1
-        version: 2.2.1(graphql-subscriptions@1.1.0)
+        version: 2.2.1(graphql-subscriptions@1.1.0(graphql@14.6.0))
       graphql-subscriptions:
         specifier: ^1.1.0
         version: 1.1.0(graphql@14.6.0)
@@ -257,7 +257,7 @@ importers:
         version: 5.22.5
       mongodb:
         specifier: ^6.9.0
-        version: 6.9.0
+        version: 6.9.0(socks@2.7.1)
       mongodb-core:
         specifier: ^3.2.7
         version: 3.2.7
@@ -266,7 +266,7 @@ importers:
         version: 2.1.2
       node-fetch:
         specifier: 2.7.0
-        version: 2.7.0
+        version: 2.7.0(encoding@0.1.13)
       nunjucks:
         specifier: ^3.2.1
         version: 3.2.1
@@ -351,7 +351,7 @@ importers:
         version: 4.1.2
       '@graphql-codegen/cli':
         specifier: ^1.20.0
-        version: 1.21.8(@types/node@24.19.4)(graphql@14.6.0)(typescript@5.9.3)
+        version: 1.21.8(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)(typescript@5.9.3)
       '@graphql-codegen/introspection':
         specifier: ^1.18.1
         version: 1.18.1(graphql@14.6.0)
@@ -543,10 +543,10 @@ importers:
         version: 7.2.3
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.74.0
-        version: 8.74.0(@typescript-eslint/parser@8.74.0)(eslint@8.57.1)(typescript@5.9.3)
+        version: 8.74.0(@typescript-eslint/parser@8.74.0(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1)(typescript@5.9.3)
       '@typescript-eslint/eslint-plugin-tslint':
         specifier: ^7.0.2
-        version: 7.0.2(eslint@8.57.1)(tslint@6.1.2)(typescript@5.9.3)
+        version: 7.0.2(eslint@8.57.1)(tslint@6.1.2(typescript@5.9.3))(typescript@5.9.3)
       '@typescript-eslint/parser':
         specifier: ^8.74.0
         version: 8.74.0(eslint@8.57.1)(typescript@5.9.3)
@@ -582,7 +582,7 @@ importers:
         version: 2.1.1
       bundlesize2:
         specifier: ^0.0.31
-        version: 0.0.31
+        version: 0.0.31(encoding@0.1.13)
       case-sensitive-paths-webpack-plugin:
         specifier: ^2.4.0
         version: 2.4.0
@@ -666,10 +666,10 @@ importers:
         version: 0.4.5
       found:
         specifier: ^0.5.9
-        version: 0.5.9(react-dom@18.2.0)(react@18.2.0)
+        version: 0.5.9(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       found-relay:
         specifier: ^0.8.2
-        version: 0.8.2(found@0.5.9)(react-relay@16.2.0)(react@18.2.0)(relay-runtime@10.0.1)
+        version: 0.8.2(found@0.5.9(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-relay@16.2.0(encoding@0.1.13)(react@18.2.0))(react@18.2.0)(relay-runtime@10.0.1)
       graphql-schema-linter:
         specifier: ^0.4.0
         version: 0.4.0
@@ -699,7 +699,7 @@ importers:
         version: 1.2.5
       jest:
         specifier: ^29.7.0
-        version: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+        version: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       jest-environment-jsdom:
         specifier: ^29.7.0
         version: 29.7.0
@@ -708,7 +708,7 @@ importers:
         version: 11.1.0
       jest-mock-console:
         specifier: ^1.0.1
-        version: 1.0.1(jest@29.7.0)
+        version: 1.0.1(jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)))
       jwt-decode:
         specifier: ^3.0.0
         version: 3.0.0
@@ -732,7 +732,7 @@ importers:
         version: 2.10.2(webpack@5.113.0)
       mongodb-memory-server:
         specifier: ^10.1.3
-        version: 10.1.3
+        version: 10.1.3(socks@2.7.1)
       postcss-advanced-variables:
         specifier: ^3.0.1
         version: 3.0.1
@@ -792,7 +792,7 @@ importers:
         version: 10.0.1(graphql@14.6.0)
       relay-compiler-language-typescript:
         specifier: ^12.0.3
-        version: 12.0.3(@types/react-relay@7.0.17)(@types/relay-runtime@8.0.7)(relay-compiler@10.0.1)(relay-runtime@10.0.1)(typescript@5.9.3)
+        version: 12.0.3(@types/react-relay@7.0.17)(@types/relay-runtime@8.0.7)(relay-compiler@10.0.1(graphql@14.6.0))(relay-runtime@10.0.1)(typescript@5.9.3)
       relay-local-schema:
         specifier: ^0.8.0
         version: 0.8.0(graphql@14.6.0)(relay-runtime@10.0.1)
@@ -837,7 +837,7 @@ importers:
         version: 4.0.4(webpack@5.113.0)
       ts-jest:
         specifier: 29.4.15
-        version: 29.4.15(@babel/core@7.22.20)(babel-jest@29.7.0)(jest@29.7.0)(typescript@5.9.3)
+        version: 29.4.15(@babel/core@7.22.20)(@jest/transform@29.7.0)(@jest/types@30.5.1)(babel-jest@29.7.0(@babel/core@7.22.20))(jest-util@30.5.1)(jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)))(typescript@5.9.3)
       ts-loader:
         specifier: ^9.6.2
         version: 9.6.2(loader-utils@2.0.0)(typescript@5.9.3)(webpack@5.113.0)
@@ -867,7 +867,7 @@ importers:
         version: 1.7.0
       use-resize-observer:
         specifier: ^6.1.0
-        version: 6.1.0(react-dom@18.2.0)(react@18.2.0)
+        version: 6.1.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       wait-for-expect:
         specifier: ^1.3.0
         version: 1.3.0
@@ -11403,9 +11403,9 @@ snapshots:
       '@types/node': 10.17.17
       long: 4.0.0
 
-  '@apollographql/apollo-tools@0.4.8(graphql@14.6.0)':
+  '@apollographql/apollo-tools@0.4.8(encoding@0.1.13)(graphql@14.6.0)':
     dependencies:
-      apollo-env: 0.6.5
+      apollo-env: 0.6.5(encoding@0.1.13)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
@@ -12307,17 +12307,17 @@ snapshots:
       dompurify: 2.5.9
       uuid: 8.3.2
 
-  '@google-cloud/common@5.0.2':
+  '@google-cloud/common@5.0.2(encoding@0.1.13)':
     dependencies:
       '@google-cloud/projectify': 4.0.0
       '@google-cloud/promisify': 4.0.0
       arrify: 2.0.1
       duplexify: 4.1.2
       extend: 3.0.2
-      google-auth-library: 9.15.1
+      google-auth-library: 9.15.1(encoding@0.1.13)
       html-entities: 2.6.0
-      retry-request: 7.0.2
-      teeny-request: 9.0.0
+      retry-request: 7.0.2(encoding@0.1.13)
+      teeny-request: 9.0.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -12336,9 +12336,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@google-cloud/logging-min@11.2.2':
+  '@google-cloud/logging-min@11.2.2(encoding@0.1.13)':
     dependencies:
-      '@google-cloud/common': 5.0.2
+      '@google-cloud/common': 5.0.2(encoding@0.1.13)
       '@google-cloud/paginator': 5.0.2
       '@google-cloud/projectify': 4.0.0
       '@google-cloud/promisify': 4.0.0
@@ -12348,9 +12348,9 @@ snapshots:
       dot-prop: 6.0.1
       eventid: 2.0.1
       extend: 3.0.2
-      gcp-metadata: 6.1.1
-      google-auth-library: 9.15.1
-      google-gax: 4.6.1
+      gcp-metadata: 6.1.1(encoding@0.1.13)
+      google-auth-library: 9.15.1(encoding@0.1.13)
+      google-gax: 4.6.1(encoding@0.1.13)
       long: 5.3.2
       on-finished: 2.4.2
       pumpify: 2.0.1
@@ -12364,10 +12364,10 @@ snapshots:
       arrify: 2.0.1
       extend: 3.0.2
 
-  '@google-cloud/profiler@8.2.1':
+  '@google-cloud/profiler@8.2.1(encoding@0.1.13)':
     dependencies:
       '@google-cloud/common': 8.2.2
-      '@google-cloud/logging-min': 11.2.2
+      '@google-cloud/logging-min': 11.2.2(encoding@0.1.13)
       '@google-cloud/promisify': 6.2.1
       '@types/console-log-level': 1.4.0
       '@types/semver': 7.5.6
@@ -12393,19 +12393,19 @@ snapshots:
 
   '@google-cloud/promisify@6.2.1': {}
 
-  '@graphql-codegen/cli@1.21.8(@types/node@24.19.4)(graphql@14.6.0)(typescript@5.9.3)':
+  '@graphql-codegen/cli@1.21.8(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)(typescript@5.9.3)':
     dependencies:
       '@graphql-codegen/core': 1.17.10(graphql@14.6.0)
       '@graphql-codegen/plugin-helpers': 1.18.8(graphql@14.6.0)
-      '@graphql-tools/apollo-engine-loader': 6.2.5(graphql@14.6.0)
+      '@graphql-tools/apollo-engine-loader': 6.2.5(encoding@0.1.13)(graphql@14.6.0)
       '@graphql-tools/code-file-loader': 6.3.1(graphql@14.6.0)
       '@graphql-tools/git-loader': 6.2.6(graphql@14.6.0)
-      '@graphql-tools/github-loader': 6.2.5(graphql@14.6.0)
+      '@graphql-tools/github-loader': 6.2.5(encoding@0.1.13)(graphql@14.6.0)
       '@graphql-tools/graphql-file-loader': 6.2.7(graphql@14.6.0)
       '@graphql-tools/json-file-loader': 6.2.6(graphql@14.6.0)
       '@graphql-tools/load': 6.2.8(graphql@14.6.0)
-      '@graphql-tools/prisma-loader': 6.3.0(@types/node@24.19.4)(graphql@14.6.0)
-      '@graphql-tools/url-loader': 6.10.1(@types/node@24.19.4)(graphql@14.6.0)
+      '@graphql-tools/prisma-loader': 6.3.0(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)
+      '@graphql-tools/url-loader': 6.10.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)
       '@graphql-tools/utils': 7.10.0(graphql@14.6.0)
       ansi-escapes: 4.3.2
       chalk: 4.1.2
@@ -12418,7 +12418,7 @@ snapshots:
       detect-indent: 6.0.0
       glob: 7.2.3
       graphql: 14.6.0
-      graphql-config: 3.4.1(@types/node@24.19.4)(graphql@14.6.0)(typescript@5.9.3)
+      graphql-config: 3.4.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)(typescript@5.9.3)
       inquirer: 7.3.3
       is-glob: 4.0.3
       json-to-pretty-yaml: 1.2.2
@@ -12468,10 +12468,10 @@ snapshots:
       lodash: 4.18.0
       tslib: 2.3.1
 
-  '@graphql-tools/apollo-engine-loader@6.2.5(graphql@14.6.0)':
+  '@graphql-tools/apollo-engine-loader@6.2.5(encoding@0.1.13)(graphql@14.6.0)':
     dependencies:
       '@graphql-tools/utils': 7.10.0(graphql@14.6.0)
-      cross-fetch: 3.0.6
+      cross-fetch: 3.0.6(encoding@0.1.13)
       graphql: 14.6.0
       tslib: 2.0.3
     transitivePeerDependencies:
@@ -12514,11 +12514,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@graphql-tools/github-loader@6.2.5(graphql@14.6.0)':
+  '@graphql-tools/github-loader@6.2.5(encoding@0.1.13)(graphql@14.6.0)':
     dependencies:
       '@graphql-tools/graphql-tag-pluck': 6.5.1(graphql@14.6.0)
       '@graphql-tools/utils': 7.10.0(graphql@14.6.0)
-      cross-fetch: 3.0.6
+      cross-fetch: 3.0.6(encoding@0.1.13)
       graphql: 14.6.0
       tslib: 2.0.3
     transitivePeerDependencies:
@@ -12589,9 +12589,9 @@ snapshots:
       graphql: 14.6.0
       tslib: 2.8.1
 
-  '@graphql-tools/prisma-loader@6.3.0(@types/node@24.19.4)(graphql@14.6.0)':
+  '@graphql-tools/prisma-loader@6.3.0(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)':
     dependencies:
-      '@graphql-tools/url-loader': 6.10.1(@types/node@24.19.4)(graphql@14.6.0)
+      '@graphql-tools/url-loader': 6.10.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)
       '@graphql-tools/utils': 7.10.0(graphql@14.6.0)
       '@types/http-proxy-agent': 2.0.2
       '@types/js-yaml': 4.0.5
@@ -12601,10 +12601,10 @@ snapshots:
       debug: 4.4.0
       dotenv: 8.2.0
       graphql: 14.6.0
-      graphql-request: 3.7.0(graphql@14.6.0)
+      graphql-request: 3.7.0(encoding@0.1.13)(graphql@14.6.0)
       http-proxy-agent: 4.0.1
       https-proxy-agent: 5.0.1
-      isomorphic-fetch: 3.0.0
+      isomorphic-fetch: 3.0.0(encoding@0.1.13)
       js-yaml: 4.1.0
       json-stable-stringify: 1.0.1
       jsonwebtoken: 9.0.3
@@ -12641,7 +12641,7 @@ snapshots:
       tslib: 2.8.1
       value-or-promise: 1.0.11
 
-  '@graphql-tools/url-loader@6.10.1(@types/node@24.19.4)(graphql@14.6.0)':
+  '@graphql-tools/url-loader@6.10.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)':
     dependencies:
       '@graphql-tools/delegate': 7.1.5(graphql@14.6.0)
       '@graphql-tools/utils': 7.10.0(graphql@14.6.0)
@@ -12649,7 +12649,7 @@ snapshots:
       '@microsoft/fetch-event-source': 2.0.1
       '@types/websocket': 1.0.2
       abort-controller: 3.0.0
-      cross-fetch: 3.1.4
+      cross-fetch: 3.1.4(encoding@0.1.13)
       extract-files: 9.0.0
       form-data: 4.0.6
       graphql: 14.6.0
@@ -12659,7 +12659,7 @@ snapshots:
       lodash: 4.18.0
       meros: 1.1.4(@types/node@24.19.4)
       subscriptions-transport-ws: 0.9.18(graphql@14.6.0)
-      sync-fetch: 0.3.0
+      sync-fetch: 0.3.0(encoding@0.1.13)
       tslib: 2.2.0
       valid-url: 1.0.9
       ws: 7.5.11
@@ -12801,7 +12801,7 @@ snapshots:
       jest-util: 29.7.0
       slash: 3.0.0
 
-  '@jest/core@29.7.0(ts-node@10.9.2)':
+  '@jest/core@29.7.0(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))':
     dependencies:
       '@jest/console': 29.7.0
       '@jest/reporters': 29.7.0
@@ -12815,7 +12815,7 @@ snapshots:
       exit: 0.1.2
       graceful-fs: 4.2.11
       jest-changed-files: 29.7.0
-      jest-config: 29.7.0(@types/node@12.20.55)(ts-node@10.9.2)
+      jest-config: 29.7.0(@types/node@12.20.55)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       jest-haste-map: 29.7.0
       jest-message-util: 29.7.0
       jest-regex-util: 29.6.3
@@ -13364,6 +13364,7 @@ snapshots:
   '@samverschueren/stream-to-observable@0.3.1(rxjs@6.6.3)':
     dependencies:
       any-observable: 0.3.0(rxjs@6.6.3)
+    optionalDependencies:
       rxjs: 6.6.3
     transitivePeerDependencies:
       - zenObservable
@@ -14054,7 +14055,7 @@ snapshots:
       '@types/node': 24.19.4
     optional: true
 
-  '@typescript-eslint/eslint-plugin-tslint@7.0.2(eslint@8.57.1)(tslint@6.1.2)(typescript@5.9.3)':
+  '@typescript-eslint/eslint-plugin-tslint@7.0.2(eslint@8.57.1)(tslint@6.1.2(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
       '@typescript-eslint/utils': 7.0.2(eslint@8.57.1)(typescript@5.9.3)
       eslint: 8.57.1
@@ -14063,7 +14064,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0)(eslint@8.57.1)(typescript@5.9.3)':
+  '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1)(typescript@5.9.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.3
       '@typescript-eslint/parser': 8.74.0(eslint@8.57.1)(typescript@5.9.3)
@@ -14143,6 +14144,7 @@ snapshots:
       minimatch: 9.0.7
       semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@5.9.3)
+    optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
@@ -14292,6 +14294,7 @@ snapshots:
     dependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+    optionalDependencies:
       webpack-dev-server: 5.2.7(webpack-cli@5.1.4)(webpack@5.113.0)
 
   '@wry/equality@0.1.9':
@@ -14370,7 +14373,7 @@ snapshots:
       indent-string: 4.0.0
 
   ajv-formats@3.0.1(ajv@8.20.0):
-    dependencies:
+    optionalDependencies:
       ajv: 8.20.0
 
   ajv-keywords@3.5.2(ajv@6.12.6):
@@ -14452,7 +14455,7 @@ snapshots:
   ansi-wrap@0.1.0: {}
 
   any-observable@0.3.0(rxjs@6.6.3):
-    dependencies:
+    optionalDependencies:
       rxjs: 6.6.3
 
   anymatch@2.0.0:
@@ -14467,33 +14470,33 @@ snapshots:
       normalize-path: 3.0.0
       picomatch: 2.3.2
 
-  apollo-cache-control@0.11.3(graphql@14.6.0):
+  apollo-cache-control@0.11.3(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      apollo-server-env: 2.4.5
-      apollo-server-plugin-base: 0.10.1(graphql@14.6.0)
+      apollo-server-env: 2.4.5(encoding@0.1.13)
+      apollo-server-plugin-base: 0.10.1(encoding@0.1.13)(graphql@14.6.0)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
 
-  apollo-datasource@0.7.2:
+  apollo-datasource@0.7.2(encoding@0.1.13):
     dependencies:
       apollo-server-caching: 0.5.2
-      apollo-server-env: 2.4.5
+      apollo-server-env: 2.4.5(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
-  apollo-env@0.6.5:
+  apollo-env@0.6.5(encoding@0.1.13):
     dependencies:
       '@types/node-fetch': 2.5.7
       core-js: 3.6.4
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       sha.js: 2.4.12
     transitivePeerDependencies:
       - encoding
 
-  apollo-graphql@0.6.0(graphql@14.6.0):
+  apollo-graphql@0.6.0(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      apollo-env: 0.6.5
+      apollo-env: 0.6.5(encoding@0.1.13)
       graphql: 14.6.0
       lodash.sortby: 4.7.0
     transitivePeerDependencies:
@@ -14515,26 +14518,26 @@ snapshots:
     dependencies:
       lru-cache: 5.1.1
 
-  apollo-server-core@2.18.1(graphql@14.6.0):
+  apollo-server-core@2.18.1(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      '@apollographql/apollo-tools': 0.4.8(graphql@14.6.0)
+      '@apollographql/apollo-tools': 0.4.8(encoding@0.1.13)(graphql@14.6.0)
       '@apollographql/graphql-playground-html': 1.6.26
       '@types/graphql-upload': 8.0.4
       '@types/ws': 7.2.3
-      apollo-cache-control: 0.11.3(graphql@14.6.0)
-      apollo-datasource: 0.7.2
-      apollo-graphql: 0.6.0(graphql@14.6.0)
+      apollo-cache-control: 0.11.3(encoding@0.1.13)(graphql@14.6.0)
+      apollo-datasource: 0.7.2(encoding@0.1.13)
+      apollo-graphql: 0.6.0(encoding@0.1.13)(graphql@14.6.0)
       apollo-reporting-protobuf: 0.6.0
       apollo-server-caching: 0.5.2
-      apollo-server-env: 2.4.5
+      apollo-server-env: 2.4.5(encoding@0.1.13)
       apollo-server-errors: 2.4.2(graphql@14.6.0)
-      apollo-server-plugin-base: 0.10.1(graphql@14.6.0)
-      apollo-server-types: 0.6.0(graphql@14.6.0)
-      apollo-tracing: 0.11.4(graphql@14.6.0)
+      apollo-server-plugin-base: 0.10.1(encoding@0.1.13)(graphql@14.6.0)
+      apollo-server-types: 0.6.0(encoding@0.1.13)(graphql@14.6.0)
+      apollo-tracing: 0.11.4(encoding@0.1.13)(graphql@14.6.0)
       async-retry: 1.3.1
       fast-json-stable-stringify: 2.1.0
       graphql: 14.6.0
-      graphql-extensions: 0.12.5(graphql@14.6.0)
+      graphql-extensions: 0.12.5(encoding@0.1.13)(graphql@14.6.0)
       graphql-tag: 2.11.0(graphql@14.6.0)
       graphql-tools: 4.0.7(graphql@14.6.0)
       graphql-upload: 8.1.0(graphql@14.6.0)
@@ -14548,9 +14551,9 @@ snapshots:
       - encoding
       - utf-8-validate
 
-  apollo-server-env@2.4.5:
+  apollo-server-env@2.4.5(encoding@0.1.13):
     dependencies:
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       util.promisify: 1.0.1
     transitivePeerDependencies:
       - encoding
@@ -14559,7 +14562,7 @@ snapshots:
     dependencies:
       graphql: 14.6.0
 
-  apollo-server-express@2.18.1(graphql@14.6.0):
+  apollo-server-express@2.18.1(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
       '@apollographql/graphql-playground-html': 1.6.26
       '@types/accepts': 1.3.5
@@ -14568,8 +14571,8 @@ snapshots:
       '@types/express': 4.17.7
       '@types/express-serve-static-core': 4.17.9
       accepts: 1.3.7
-      apollo-server-core: 2.18.1(graphql@14.6.0)
-      apollo-server-types: 0.6.0(graphql@14.6.0)
+      apollo-server-core: 2.18.1(encoding@0.1.13)(graphql@14.6.0)
+      apollo-server-types: 0.6.0(encoding@0.1.13)(graphql@14.6.0)
       body-parser: 1.20.9
       cors: 2.8.5
       express: 4.22.3
@@ -14585,35 +14588,35 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  apollo-server-plugin-base@0.10.1(graphql@14.6.0):
+  apollo-server-plugin-base@0.10.1(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      apollo-server-types: 0.6.0(graphql@14.6.0)
+      apollo-server-types: 0.6.0(encoding@0.1.13)(graphql@14.6.0)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
 
-  apollo-server-plugin-response-cache@0.5.5(graphql@14.6.0):
+  apollo-server-plugin-response-cache@0.5.5(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      apollo-cache-control: 0.11.3(graphql@14.6.0)
+      apollo-cache-control: 0.11.3(encoding@0.1.13)(graphql@14.6.0)
       apollo-server-caching: 0.5.2
-      apollo-server-plugin-base: 0.10.1(graphql@14.6.0)
+      apollo-server-plugin-base: 0.10.1(encoding@0.1.13)(graphql@14.6.0)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
 
-  apollo-server-types@0.6.0(graphql@14.6.0):
+  apollo-server-types@0.6.0(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
       apollo-reporting-protobuf: 0.6.0
       apollo-server-caching: 0.5.2
-      apollo-server-env: 2.4.5
+      apollo-server-env: 2.4.5(encoding@0.1.13)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
 
-  apollo-tracing@0.11.4(graphql@14.6.0):
+  apollo-tracing@0.11.4(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      apollo-server-env: 2.4.5
-      apollo-server-plugin-base: 0.10.1(graphql@14.6.0)
+      apollo-server-env: 2.4.5(encoding@0.1.13)
+      apollo-server-plugin-base: 0.10.1(encoding@0.1.13)(graphql@14.6.0)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
@@ -14902,6 +14905,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.22.20
       find-up: 5.0.0
+    optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
 
   babel-plugin-dynamic-import-node@2.3.3:
@@ -15203,7 +15207,7 @@ snapshots:
     dependencies:
       run-applescript: 7.1.0
 
-  bundlesize2@0.0.31:
+  bundlesize2@0.0.31(encoding@0.1.13):
     dependencies:
       bytes: 3.1.2
       chalk: 4.1.2
@@ -15213,7 +15217,7 @@ snapshots:
       figures: 3.2.0
       glob: 7.2.3
       gzip-size: 5.1.1
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       plur: 4.0.0
       right-pad: 1.0.1
     transitivePeerDependencies:
@@ -15720,14 +15724,17 @@ snapshots:
 
   console-log-level@1.4.1: {}
 
-  consolidate@0.14.0(babel-core@7.0.0-bridge.0)(lodash@4.18.0)(nunjucks@3.2.1)(react-dom@18.2.0)(react@18.2.0):
+  consolidate@0.14.0(babel-core@7.0.0-bridge.0(@babel/core@7.22.20))(handlebars@4.7.10)(lodash@4.18.0)(nunjucks@3.2.1)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(underscore@1.13.8):
     dependencies:
-      babel-core: 7.0.0-bridge.0(@babel/core@7.22.20)
       bluebird: 3.7.2
+    optionalDependencies:
+      babel-core: 7.0.0-bridge.0(@babel/core@7.22.20)
+      handlebars: 4.7.10
       lodash: 4.18.0
       nunjucks: 3.2.1
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
+      underscore: 1.13.8
 
   constant-case@3.0.4:
     dependencies:
@@ -15841,6 +15848,7 @@ snapshots:
       import-fresh: 3.3.0
       js-yaml: 4.1.0
       parse-json: 5.2.0
+    optionalDependencies:
       typescript: 5.9.3
 
   crc32-stream@3.0.1:
@@ -15852,13 +15860,13 @@ snapshots:
     dependencies:
       buffer: 5.7.1
 
-  create-jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2):
+  create-jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)):
     dependencies:
       '@jest/types': 29.6.3
       chalk: 4.1.2
       exit: 0.1.2
       graceful-fs: 4.2.11
-      jest-config: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+      jest-config: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       jest-util: 29.7.0
       prompts: 2.4.2
     transitivePeerDependencies:
@@ -15882,21 +15890,21 @@ snapshots:
     dependencies:
       moment-timezone: 0.5.38
 
-  cross-fetch@3.0.6:
+  cross-fetch@3.0.6(encoding@0.1.13):
     dependencies:
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
-  cross-fetch@3.1.4:
+  cross-fetch@3.1.4(encoding@0.1.13):
     dependencies:
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
-  cross-fetch@3.1.8:
+  cross-fetch@3.1.8(encoding@0.1.13):
     dependencies:
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
@@ -15939,18 +15947,20 @@ snapshots:
       postcss-modules-values: 4.0.0(postcss@8.5.33)
       postcss-value-parser: 4.2.0
       semver: 7.8.6
+    optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
 
   css-minimizer-webpack-plugin@8.0.0(clean-css@5.3.3)(webpack@5.113.0):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      clean-css: 5.3.3
       cssnano: 7.1.9(postcss@8.5.33)
       jest-worker: 30.5.1
       postcss: 8.5.33
       schema-utils: 4.8.5(webpack@5.113.0)
       serialize-javascript: 7.1.4
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+    optionalDependencies:
+      clean-css: 5.3.3
 
   css-modules-loader-core@1.1.0:
     dependencies:
@@ -16504,8 +16514,8 @@ snapshots:
 
   elegant-spinner@1.0.1: {}
 
-  emailjs@3.8.1(patch_hash=4s7lzovbuycls4qp3o3ghtjeou)(typescript@5.9.3):
-    dependencies:
+  emailjs@3.8.1(patch_hash=8603078d378af16ce28c981f6dfc7b806e22a79723b19913edf0a01dbd4e4488)(typescript@5.9.3):
+    optionalDependencies:
       typescript: 5.9.3
 
   emittery@0.13.1: {}
@@ -17104,9 +17114,9 @@ snapshots:
       setimmediate: 1.0.5
       ua-parser-js: 0.7.18
 
-  fbjs@3.0.5:
+  fbjs@3.0.5(encoding@0.1.13):
     dependencies:
-      cross-fetch: 3.1.8
+      cross-fetch: 3.1.8(encoding@0.1.13)
       fbjs-css-vars: 1.0.2
       loose-envify: 1.4.0
       object-assign: 4.1.1
@@ -17121,7 +17131,7 @@ snapshots:
       pend: 1.2.0
 
   fdir@6.5.0(picomatch@4.0.7):
-    dependencies:
+    optionalDependencies:
       picomatch: 4.0.7
 
   feature-policy@0.3.0: {}
@@ -17256,11 +17266,11 @@ snapshots:
   follow-redirects@1.15.9: {}
 
   follow-redirects@1.15.9(debug@4.3.4):
-    dependencies:
+    optionalDependencies:
       debug: 4.3.4
 
   follow-redirects@1.15.9(debug@4.4.0):
-    dependencies:
+    optionalDependencies:
       debug: 4.4.0
 
   for-each@0.3.3:
@@ -17292,7 +17302,6 @@ snapshots:
       chokidar: 3.5.3
       cosmiconfig: 6.0.0
       deepmerge: 4.3.1
-      eslint: 8.57.1
       fs-extra: 9.1.0
       glob: 7.2.3
       memfs: 3.5.3
@@ -17302,6 +17311,8 @@ snapshots:
       tapable: 1.1.3
       typescript: 5.9.3
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+    optionalDependencies:
+      eslint: 8.57.1
 
   form-data@2.5.6:
     dependencies:
@@ -17343,19 +17354,19 @@ snapshots:
 
   forwarded@0.2.0: {}
 
-  found-relay@0.8.2(found@0.5.9)(react-relay@16.2.0)(react@18.2.0)(relay-runtime@10.0.1):
+  found-relay@0.8.2(found@0.5.9(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-relay@16.2.0(encoding@0.1.13)(react@18.2.0))(react@18.2.0)(relay-runtime@10.0.1):
     dependencies:
       '@babel/runtime-corejs3': 7.10.3
-      found: 0.5.9(react-dom@18.2.0)(react@18.2.0)
+      found: 0.5.9(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       is-promise: 4.0.0
       lodash: 4.18.0
       prop-types: 15.8.1
       react: 18.2.0
-      react-relay: 16.2.0(react@18.2.0)
+      react-relay: 16.2.0(encoding@0.1.13)(react@18.2.0)
       relay-runtime: 10.0.1
       warning: 4.0.3
 
-  found@0.5.9(react-dom@18.2.0)(react@18.2.0):
+  found@0.5.9(react-dom@18.2.0(react@18.2.0))(react@18.2.0):
     dependencies:
       '@babel/runtime-corejs3': 7.10.3
       '@restart/context': 2.1.4(react@18.2.0)
@@ -17367,7 +17378,7 @@ snapshots:
       path-to-regexp: 1.8.0
       prop-types: 15.8.1
       react: 18.2.0
-      react-redux: 7.2.2(react-dom@18.2.0)(react@18.2.0)(redux@4.0.5)
+      react-redux: 7.2.2(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.0.5)
       react-static-container: 1.0.2(react@18.2.0)
       redux: 4.0.5
       warning: 4.0.3
@@ -17428,12 +17439,12 @@ snapshots:
 
   functions-have-names@1.2.3: {}
 
-  gaxios@6.7.1:
+  gaxios@6.7.1(encoding@0.1.13):
     dependencies:
       extend: 3.0.2
       https-proxy-agent: 7.0.6
       is-stream: 2.0.1
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       uuid: 9.0.1
     transitivePeerDependencies:
       - encoding
@@ -17447,9 +17458,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  gcp-metadata@6.1.1:
+  gcp-metadata@6.1.1(encoding@0.1.13):
     dependencies:
-      gaxios: 6.7.1
+      gaxios: 6.7.1(encoding@0.1.13)
       google-logging-utils: 0.0.2
       json-bigint: 1.0.0
     transitivePeerDependencies:
@@ -17682,31 +17693,31 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  google-auth-library@9.15.1:
+  google-auth-library@9.15.1(encoding@0.1.13):
     dependencies:
       base64-js: 1.5.1
       ecdsa-sig-formatter: 1.0.11
-      gaxios: 6.7.1
-      gcp-metadata: 6.1.1
-      gtoken: 7.1.0
+      gaxios: 6.7.1(encoding@0.1.13)
+      gcp-metadata: 6.1.1(encoding@0.1.13)
+      gtoken: 7.1.0(encoding@0.1.13)
       jws: 4.0.1
     transitivePeerDependencies:
       - encoding
       - supports-color
 
-  google-gax@4.6.1:
+  google-gax@4.6.1(encoding@0.1.13):
     dependencies:
       '@grpc/grpc-js': 1.14.7
       '@grpc/proto-loader': 0.7.15
       '@types/long': 4.0.1
       abort-controller: 3.0.0
       duplexify: 4.1.2
-      google-auth-library: 9.15.1
-      node-fetch: 2.7.0
+      google-auth-library: 9.15.1(encoding@0.1.13)
+      node-fetch: 2.7.0(encoding@0.1.13)
       object-hash: 3.0.0
       proto3-json-serializer: 2.0.2
       protobufjs: 7.6.1
-      retry-request: 7.0.2
+      retry-request: 7.0.2(encoding@0.1.13)
       uuid: 9.0.1
     transitivePeerDependencies:
       - encoding
@@ -17738,14 +17749,14 @@ snapshots:
 
   graphemer@1.4.0: {}
 
-  graphql-config@3.4.1(@types/node@24.19.4)(graphql@14.6.0)(typescript@5.9.3):
+  graphql-config@3.4.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)(typescript@5.9.3):
     dependencies:
       '@endemolshinegroup/cosmiconfig-typescript-loader': 3.0.2(cosmiconfig@7.0.0)(typescript@5.9.3)
       '@graphql-tools/graphql-file-loader': 6.2.7(graphql@14.6.0)
       '@graphql-tools/json-file-loader': 6.2.6(graphql@14.6.0)
       '@graphql-tools/load': 6.2.8(graphql@14.6.0)
       '@graphql-tools/merge': 6.2.5(graphql@14.6.0)
-      '@graphql-tools/url-loader': 6.10.1(@types/node@24.19.4)(graphql@14.6.0)
+      '@graphql-tools/url-loader': 6.10.1(@types/node@24.19.4)(encoding@0.1.13)(graphql@14.6.0)
       '@graphql-tools/utils': 7.10.0(graphql@14.6.0)
       cosmiconfig: 7.0.0
       cosmiconfig-toml-loader: 1.0.0
@@ -17759,18 +17770,18 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  graphql-extensions@0.12.5(graphql@14.6.0):
+  graphql-extensions@0.12.5(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      '@apollographql/apollo-tools': 0.4.8(graphql@14.6.0)
-      apollo-server-env: 2.4.5
-      apollo-server-types: 0.6.0(graphql@14.6.0)
+      '@apollographql/apollo-tools': 0.4.8(encoding@0.1.13)(graphql@14.6.0)
+      apollo-server-env: 2.4.5(encoding@0.1.13)
+      apollo-server-types: 0.6.0(encoding@0.1.13)(graphql@14.6.0)
       graphql: 14.6.0
     transitivePeerDependencies:
       - encoding
 
   graphql-fields@2.0.3: {}
 
-  graphql-redis-subscriptions@2.2.1(graphql-subscriptions@1.1.0):
+  graphql-redis-subscriptions@2.2.1(graphql-subscriptions@1.1.0(graphql@14.6.0)):
     dependencies:
       graphql-subscriptions: 1.1.0(graphql@14.6.0)
       iterall: 1.3.0
@@ -17779,9 +17790,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphql-request@3.7.0(graphql@14.6.0):
+  graphql-request@3.7.0(encoding@0.1.13)(graphql@14.6.0):
     dependencies:
-      cross-fetch: 3.1.4
+      cross-fetch: 3.1.4(encoding@0.1.13)
       extract-files: 9.0.0
       form-data: 3.0.5
       graphql: 14.6.0
@@ -17840,9 +17851,9 @@ snapshots:
 
   graphql@15.3.0: {}
 
-  gtoken@7.1.0:
+  gtoken@7.1.0(encoding@0.1.13):
     dependencies:
-      gaxios: 6.7.1
+      gaxios: 6.7.1(encoding@0.1.13)
       jws: 4.0.1
     transitivePeerDependencies:
       - encoding
@@ -18113,6 +18124,7 @@ snapshots:
       lodash: 4.18.0
       pretty-error: 4.0.0
       tapable: 2.2.1
+    optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
     transitivePeerDependencies:
       - acorn
@@ -18211,12 +18223,13 @@ snapshots:
 
   http-proxy-middleware@2.0.12(@types/express@4.17.25):
     dependencies:
-      '@types/express': 4.17.25
       '@types/http-proxy': 1.17.17
       http-proxy: 1.18.1
       is-glob: 4.0.3
       is-plain-obj: 3.0.0
       micromatch: 4.0.5
+    optionalDependencies:
+      '@types/express': 4.17.25
     transitivePeerDependencies:
       - debug
 
@@ -18714,9 +18727,9 @@ snapshots:
       node-fetch: 1.7.3
       whatwg-fetch: 3.6.2
 
-  isomorphic-fetch@3.0.0:
+  isomorphic-fetch@3.0.0(encoding@0.1.13):
     dependencies:
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       whatwg-fetch: 3.6.2
     transitivePeerDependencies:
       - encoding
@@ -18818,16 +18831,16 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  jest-cli@29.7.0(@types/node@24.19.4)(ts-node@10.9.2):
+  jest-cli@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)):
     dependencies:
-      '@jest/core': 29.7.0(ts-node@10.9.2)
+      '@jest/core': 29.7.0(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       '@jest/test-result': 29.7.0
       '@jest/types': 29.6.3
       chalk: 4.1.2
-      create-jest: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+      create-jest: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       exit: 0.1.2
       import-local: 3.1.0
-      jest-config: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+      jest-config: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       jest-util: 29.7.0
       jest-validate: 29.7.0
       yargs: 17.7.2
@@ -18837,12 +18850,11 @@ snapshots:
       - supports-color
       - ts-node
 
-  jest-config@29.7.0(@types/node@12.20.55)(ts-node@10.9.2):
+  jest-config@29.7.0(@types/node@12.20.55)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)):
     dependencies:
       '@babel/core': 7.22.20
       '@jest/test-sequencer': 29.7.0
       '@jest/types': 29.6.3
-      '@types/node': 12.20.55
       babel-jest: 29.7.0(@babel/core@7.22.20)
       chalk: 4.1.2
       ci-info: 3.8.0
@@ -18862,17 +18874,18 @@ snapshots:
       pretty-format: 29.7.0
       slash: 3.0.0
       strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 12.20.55
       ts-node: 10.9.2(@types/node@24.19.4)(typescript@5.9.3)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
 
-  jest-config@29.7.0(@types/node@24.19.4)(ts-node@10.9.2):
+  jest-config@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)):
     dependencies:
       '@babel/core': 7.22.20
       '@jest/test-sequencer': 29.7.0
       '@jest/types': 29.6.3
-      '@types/node': 24.19.4
       babel-jest: 29.7.0(@babel/core@7.22.20)
       chalk: 4.1.2
       ci-info: 3.8.0
@@ -18892,6 +18905,8 @@ snapshots:
       pretty-format: 29.7.0
       slash: 3.0.0
       strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 24.19.4
       ts-node: 10.9.2(@types/node@24.19.4)(typescript@5.9.3)
     transitivePeerDependencies:
       - babel-plugin-macros
@@ -18989,9 +19004,9 @@ snapshots:
       slash: 3.0.0
       stack-utils: 2.0.6
 
-  jest-mock-console@1.0.1(jest@29.7.0):
+  jest-mock-console@1.0.1(jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))):
     dependencies:
-      jest: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+      jest: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
 
   jest-mock@29.7.0:
     dependencies:
@@ -19000,7 +19015,7 @@ snapshots:
       jest-util: 29.7.0
 
   jest-pnp-resolver@1.2.3(jest-resolve@29.7.0):
-    dependencies:
+    optionalDependencies:
       jest-resolve: 29.7.0
 
   jest-regex-util@29.6.3: {}
@@ -19163,12 +19178,12 @@ snapshots:
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
-  jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2):
+  jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)):
     dependencies:
-      '@jest/core': 29.7.0(ts-node@10.9.2)
+      '@jest/core': 29.7.0(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       '@jest/types': 29.6.3
       import-local: 3.1.0
-      jest-cli: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+      jest-cli: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
@@ -19901,7 +19916,7 @@ snapshots:
   merge2@1.4.1: {}
 
   meros@1.1.4(@types/node@24.19.4):
-    dependencies:
+    optionalDependencies:
       '@types/node': 24.19.4
 
   metascraper-author@5.22.5:
@@ -20024,12 +20039,13 @@ snapshots:
 
   minimizer-webpack-plugin@5.14.1(clean-css@5.3.3)(postcss@8.5.33)(webpack@5.113.0):
     dependencies:
-      clean-css: 5.3.3
       jest-worker: 27.5.1
-      postcss: 8.5.33
       schema-utils: 4.8.5(webpack@5.113.0)
       terser: 5.51.4
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+    optionalDependencies:
+      clean-css: 5.3.3
+      postcss: 8.5.33
 
   minipass@7.1.3: {}
 
@@ -20067,7 +20083,7 @@ snapshots:
     optionalDependencies:
       saslprep: 1.0.3
 
-  mongodb-memory-server-core@10.1.3:
+  mongodb-memory-server-core@10.1.3(socks@2.7.1):
     dependencies:
       async-mutex: 0.5.0
       camelcase: 6.3.0
@@ -20075,7 +20091,7 @@ snapshots:
       find-cache-dir: 3.3.2
       follow-redirects: 1.15.9(debug@4.4.0)
       https-proxy-agent: 7.0.6
-      mongodb: 6.9.0
+      mongodb: 6.9.0(socks@2.7.1)
       new-find-package-json: 2.0.0
       semver: 7.8.6
       tar-stream: 3.1.7
@@ -20091,9 +20107,9 @@ snapshots:
       - socks
       - supports-color
 
-  mongodb-memory-server@10.1.3:
+  mongodb-memory-server@10.1.3(socks@2.7.1):
     dependencies:
-      mongodb-memory-server-core: 10.1.3
+      mongodb-memory-server-core: 10.1.3(socks@2.7.1)
       tslib: 2.8.1
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
@@ -20105,11 +20121,13 @@ snapshots:
       - socks
       - supports-color
 
-  mongodb@6.9.0:
+  mongodb@6.9.0(socks@2.7.1):
     dependencies:
       '@mongodb-js/saslprep': 1.1.9
       bson: 6.8.0
       mongodb-connection-string-url: 3.0.1
+    optionalDependencies:
+      socks: 2.7.1
 
   moo@0.5.1: {}
 
@@ -20233,9 +20251,11 @@ snapshots:
       encoding: 0.1.13
       is-stream: 1.1.0
 
-  node-fetch@2.7.0:
+  node-fetch@2.7.0(encoding@0.1.13):
     dependencies:
       whatwg-url: 5.0.0
+    optionalDependencies:
+      encoding: 0.1.13
 
   node-fetch@3.3.2:
     dependencies:
@@ -20901,6 +20921,7 @@ snapshots:
       jiti: 2.7.0
       postcss: 8.5.33
       semver: 7.8.6
+    optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
     transitivePeerDependencies:
       - typescript
@@ -21463,8 +21484,9 @@ snapshots:
       shell-quote: 1.12.0
       strip-ansi: 6.0.1
       text-table: 0.2.0
-      typescript: 5.9.3
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+    optionalDependencies:
+      typescript: 5.9.3
     transitivePeerDependencies:
       - eslint
       - supports-color
@@ -21486,16 +21508,17 @@ snapshots:
 
   react-is@18.2.0: {}
 
-  react-redux@7.2.2(react-dom@18.2.0)(react@18.2.0)(redux@4.0.5):
+  react-redux@7.2.2(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.0.5):
     dependencies:
       '@babel/runtime': 7.23.8
       hoist-non-react-statics: 3.3.2
       loose-envify: 1.4.0
       prop-types: 15.8.1
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
       react-is: 16.13.1
       redux: 4.0.5
+    optionalDependencies:
+      react-dom: 18.2.0(react@18.2.0)
 
   react-relay-network-modern@5.0.0(relay-runtime@10.0.1):
     dependencies:
@@ -21503,14 +21526,14 @@ snapshots:
       extract-files: 5.0.1
       relay-runtime: 10.0.1
 
-  react-relay@16.2.0(react@18.2.0):
+  react-relay@16.2.0(encoding@0.1.13)(react@18.2.0):
     dependencies:
       '@babel/runtime': 7.23.8
-      fbjs: 3.0.5
+      fbjs: 3.0.5(encoding@0.1.13)
       invariant: 2.2.4
       nullthrows: 1.1.1
       react: 18.2.0
-      relay-runtime: 16.2.0
+      relay-runtime: 16.2.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
@@ -21684,7 +21707,7 @@ snapshots:
 
   relateurl@0.2.7: {}
 
-  relay-compiler-language-typescript@12.0.3(@types/react-relay@7.0.17)(@types/relay-runtime@8.0.7)(relay-compiler@10.0.1)(relay-runtime@10.0.1)(typescript@5.9.3):
+  relay-compiler-language-typescript@12.0.3(@types/react-relay@7.0.17)(@types/relay-runtime@8.0.7)(relay-compiler@10.0.1(graphql@14.6.0))(relay-runtime@10.0.1)(typescript@5.9.3):
     dependencies:
       '@types/react-relay': 7.0.17
       '@types/relay-runtime': 8.0.7
@@ -21726,10 +21749,10 @@ snapshots:
       '@babel/runtime': 7.23.8
       fbjs: 1.0.0
 
-  relay-runtime@16.2.0:
+  relay-runtime@16.2.0(encoding@0.1.13):
     dependencies:
       '@babel/runtime': 7.23.8
-      fbjs: 3.0.5
+      fbjs: 3.0.5(encoding@0.1.13)
       invariant: 2.2.4
     transitivePeerDependencies:
       - encoding
@@ -21895,11 +21918,11 @@ snapshots:
 
   ret@0.1.15: {}
 
-  retry-request@7.0.2:
+  retry-request@7.0.2(encoding@0.1.13):
     dependencies:
       '@types/request': 2.48.13
       extend: 3.0.2
-      teeny-request: 9.0.0
+      teeny-request: 9.0.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -22020,6 +22043,7 @@ snapshots:
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
+    optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
 
   scuid@1.1.0: {}
@@ -22673,10 +22697,10 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  sync-fetch@0.3.0:
+  sync-fetch@0.3.0(encoding@0.1.13):
     dependencies:
       buffer: 5.7.1
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
@@ -22721,11 +22745,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  teeny-request@9.0.0:
+  teeny-request@9.0.0(encoding@0.1.13):
     dependencies:
       http-proxy-agent: 5.0.0
       https-proxy-agent: 5.0.1
-      node-fetch: 2.7.0
+      node-fetch: 2.7.0(encoding@0.1.13)
       stream-events: 1.0.5
       uuid: 9.0.1
     transitivePeerDependencies:
@@ -22735,19 +22759,21 @@ snapshots:
   terser-webpack-plugin@5.6.1(clean-css@5.3.3)(postcss@8.5.33)(webpack@5.113.0):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      clean-css: 5.3.3
       jest-worker: 27.5.1
-      postcss: 8.5.33
       schema-utils: 4.8.5(webpack@5.113.0)
       terser: 5.51.4
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+    optionalDependencies:
+      clean-css: 5.3.3
+      postcss: 8.5.33
 
   terser@5.10.0(acorn@8.11.3):
     dependencies:
-      acorn: 8.11.3
       commander: 2.20.3
       source-map: 0.7.4
       source-map-support: 0.5.21
+    optionalDependencies:
+      acorn: 8.11.3
 
   terser@5.51.4:
     dependencies:
@@ -22918,14 +22944,12 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  ts-jest@29.4.15(@babel/core@7.22.20)(babel-jest@29.7.0)(jest@29.7.0)(typescript@5.9.3):
+  ts-jest@29.4.15(@babel/core@7.22.20)(@jest/transform@29.7.0)(@jest/types@30.5.1)(babel-jest@29.7.0(@babel/core@7.22.20))(jest-util@30.5.1)(jest@29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3)))(typescript@5.9.3):
     dependencies:
-      '@babel/core': 7.22.20
-      babel-jest: 29.7.0(@babel/core@7.22.20)
       bs-logger: 0.2.6
       fast-json-stable-stringify: 2.1.0
       handlebars: 4.7.10
-      jest: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2)
+      jest: 29.7.0(@types/node@24.19.4)(ts-node@10.9.2(@types/node@24.19.4)(typescript@5.9.3))
       json5: 2.2.3
       lodash.memoize: 4.1.2
       make-error: 1.3.6
@@ -22933,15 +22957,22 @@ snapshots:
       type-fest: 4.41.0
       typescript: 5.9.3
       yargs-parser: 21.1.1
+    optionalDependencies:
+      '@babel/core': 7.22.20
+      '@jest/transform': 29.7.0
+      '@jest/types': 30.5.1
+      babel-jest: 29.7.0(@babel/core@7.22.20)
+      jest-util: 30.5.1
 
   ts-loader@9.6.2(loader-utils@2.0.0)(typescript@5.9.3)(webpack@5.113.0):
     dependencies:
       chalk: 4.1.2
-      loader-utils: 2.0.0
       picomatch: 4.0.7
       source-map: 0.7.4
       typescript: 5.9.3
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+    optionalDependencies:
+      loader-utils: 2.0.0
 
   ts-log@2.2.3: {}
 
@@ -23290,7 +23321,7 @@ snapshots:
       re2: 1.27.2
       tlds: 1.221.1
 
-  use-resize-observer@6.1.0(react-dom@18.2.0)(react@18.2.0):
+  use-resize-observer@6.1.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0):
     dependencies:
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
@@ -23523,9 +23554,10 @@ snapshots:
       interpret: 3.1.1
       rechoir: 0.8.0
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+      webpack-merge: 5.10.0
+    optionalDependencies:
       webpack-bundle-analyzer: 4.10.2
       webpack-dev-server: 5.2.7(webpack-cli@5.1.4)(webpack@5.113.0)
-      webpack-merge: 5.10.0
 
   webpack-dev-middleware@7.4.6(webpack@5.113.0):
     dependencies:
@@ -23535,6 +23567,7 @@ snapshots:
       on-finished: 2.4.2
       range-parser: 1.2.1
       schema-utils: 4.8.5(webpack@5.113.0)
+    optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
 
   webpack-dev-server@5.2.7(webpack-cli@5.1.4)(webpack@5.113.0):
@@ -23565,10 +23598,11 @@ snapshots:
       serve-index: 1.9.1
       sockjs: 0.3.24
       spdy: 4.0.2
-      webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
-      webpack-cli: 5.1.4(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       webpack-dev-middleware: 7.4.6(webpack@5.113.0)
       ws: 8.23.0
+    optionalDependencies:
+      webpack: 5.113.0(clean-css@5.3.3)(postcss@8.5.33)(webpack-cli@5.1.4)
+      webpack-cli: 5.1.4(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -23600,8 +23634,9 @@ snapshots:
       schema-utils: 4.8.5(webpack@5.113.0)
       tapable: 2.3.4
       watchpack: 2.6.4
-      webpack-cli: 5.1.4(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       webpack-sources: 3.7.1
+    optionalDependencies:
+      webpack-cli: 5.1.4(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'

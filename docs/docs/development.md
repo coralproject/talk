@@ -8,8 +8,9 @@ description: A guide to developing and extending Coral.
 Running Coral for development is very similar to installing Coral via Source as
 described in our [Getting Started](/#source) guide.
 
-Coral requires NodeJS ^24.15.0, we recommend using `nvm` to help manage node
-versions: https://github.com/creationix/nvm.
+Coral requires NodeJS ^24.15.0 and PNPM 10.34.9. We recommend using `nvm` to
+help manage node versions: https://github.com/creationix/nvm. Install pnpm
+with `npm install -g pnpm@10.34.9`.
 
 ```bash
 # Clone and cd into the Coral directory.
