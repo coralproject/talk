@@ -23,7 +23,7 @@ fi
 
 echo "installing correct pnpm version globally (needed for git hooks)"
 nvm i 24.22.2
-npm install -g pnpm@8.14.3
+npm install -g pnpm@10.34.9
 
 # set working directory here within `scripts`
 cd "$(dirname "$0")"

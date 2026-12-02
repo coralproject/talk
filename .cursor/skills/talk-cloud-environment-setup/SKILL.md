@@ -1,6 +1,6 @@
 ---
 name: talk-cloud-environment-setup
-description: Set up, run, lint, test, and exercise Coral (coralproject/talk) in a Cursor Cloud VM - Node 24 + pnpm 8 toolchain, MongoDB/Redis via Docker, client and server watchers, seeding a dev tenant, and validating the third-party embed on a separate host-page origin. Use when installing talk dependencies, starting Coral locally, running its CI checks, or testing comment/embed/moderation flows.
+description: Set up, run, lint, test, and exercise Coral (coralproject/talk) in a Cursor Cloud VM - Node 24 + pnpm 10 toolchain, MongoDB/Redis via Docker, client and server watchers, seeding a dev tenant, and validating the third-party embed on a separate host-page origin. Use when installing talk dependencies, starting Coral locally, running its CI checks, or testing comment/embed/moderation flows.
 ---
 
 # Coral (talk) cloud environment
@@ -13,10 +13,9 @@ are optional embed test beds.
 
 ## Must-know gotchas
 
-- **Toolchain is Node 24.22.2 + pnpm 8.14.3** (CI:
-  `.github/workflows/build-and-test.yml`; lockfiles are v6). Newer pnpm rejects
-  `--frozen-lockfile`. Always `. scripts/env.sh` (or use `scripts/run.sh`)
-  before running repo commands.
+- **Toolchain is Node 24.22.2 + pnpm 10.34.9** (CI:
+  `.github/workflows/build-and-test.yml`; lockfiles are v9). Always
+  `. scripts/env.sh` (or use `scripts/run.sh`) before running repo commands.
 - **`nvm use` is not enough in agent shells.** `/exec-daemon/node` can precede
   nvm on `PATH`, so installs can use the wrong Node ABI. `env.sh` prepends
   `$NVM_BIN` to fix this.
@@ -63,7 +62,7 @@ Then open `http://localhost:8000/?story=demo-1` (embed), `http://localhost:3000/
 
 | Script | Purpose |
 | --- | --- |
-| `scripts/env.sh` | Source to select Node 24.22.2 + pnpm 8.14.3 and fix `PATH` ordering. |
+| `scripts/env.sh` | Source to select Node 24.22.2 + pnpm 10.34.9 and fix `PATH` ordering. |
 | `scripts/run.sh <cmd...>` | Run any command from the repo root with that toolchain. |
 | `scripts/install-deps.sh` | `pnpm install --frozen-lockfile` in config, common, client, server, docs. |
 | `scripts/start-services.sh` | Start dockerd if needed and `docker compose up -d mongo redis`; waits for readiness. |
@@ -86,6 +85,7 @@ Lint, test, generate, and build use the repo's own scripts (`scripts/generate.sh
 
 The VM image and boot `install` step are owned by the mounted
 `cloud-agent-env-node` repo (`.cursor/Dockerfile`, `.cursor/install-repos.sh`).
-Its install step runs the frozen installs above with Node 24 + pnpm 8
-for this repo; change toolchain pins there, not here. No secrets are required
+Its install step still pins talk to pnpm 8 until a follow-up env PR. After
+that lands, boot matches this skill. Until then, source `scripts/env.sh` (or
+use `scripts/run.sh`) so installs use pnpm 10.34.9. No secrets are required
 for local development.
