@@ -119,5 +119,5 @@ docker compose down -v && $S/start-services.sh    # wipe mongo/redis data, then 
   committed) avoids it, at the cost of polling file watchers. To run it by
   hand instead, run from `server`:
   `WEBPACK_DEV_SERVER=true NODE_ENV=development STATIC_URI=http://127.0.0.1:8080 TS_NODE_PROJECT=./src/tsconfig.json DISABLE_JOB_PROCESSORS=true ./node_modules/.bin/ts-node-dev --poll --transpile-only --no-notify -r tsconfig-paths/register --ignore-watch ./docs/ ./src/index.ts`.
-- CI and cloud development use Node 24.22.2 with pnpm 8.14.3; run commands
+- CI and cloud development use Node 24.22.2 with pnpm 10.34.9; run commands
   through `scripts/run.sh` so native addons use the matching Node ABI.
