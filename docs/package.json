@@ -61,11 +61,13 @@
     ]
   },
   "engines": {
-    "node": ">=18.0"
+    "node": "^24.15.0",
+    "pnpm": "10.34.9"
   },
   "pnpm": {
     "overrides": {
       "webpack": "5.95.0"
     }
-  }
+  },
+  "packageManager": "pnpm@10.34.9"
 }
