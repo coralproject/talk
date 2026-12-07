@@ -83,6 +83,14 @@ export interface StaticConfig {
    * for notifications updates (milliseconds).
    */
   notificationsPollRate: number;
+
+  /**
+   * authOpenerOrigin is the server-validated origin of the window that opened
+   * `/embed/auth`. The auth bundle uses it as the postMessage targetOrigin when
+   * returning an access token. It is only set when the candidate origin is the
+   * Coral tenant origin or an exact site allowedOrigins entry.
+   */
+  authOpenerOrigin?: string;
 }
 
 export interface EmbedBootstrapConfig {

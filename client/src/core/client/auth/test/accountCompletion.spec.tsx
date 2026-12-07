@@ -20,8 +20,11 @@ let windowMock: ReturnType<typeof mockWindow>;
 const accessToken = createAccessToken();
 const viewer = { id: "me", profiles: [] };
 
+const publisherOrigin = "https://publisher.example";
+
 async function createTestRenderer(
-  params: CreateTestRendererParams<GQLResolver> = {}
+  params: CreateTestRendererParams<GQLResolver> = {},
+  options: { authOpenerOrigin?: string | null } = {}
 ) {
   const { context } = createContext({
     ...params,
@@ -42,9 +45,19 @@ async function createTestRenderer(
       }
     },
   });
+  if (options.authOpenerOrigin !== null) {
+    await context.sessionStorage.setItem(
+      "authOpenerOrigin",
+      options.authOpenerOrigin ?? publisherOrigin
+    );
+  }
+  const sendSpy = sinon.spy(context.postMessage, "send");
+  const readOpenerOriginSpy = sinon.spy(context.sessionStorage, "getItem");
   customRenderAppWithContext(context);
   return {
     context,
+    sendSpy,
+    readOpenerOriginSpy,
   };
 }
 
@@ -191,7 +204,7 @@ it("do not render createPassword view when local auth is disabled", async () => 
 });
 
 it("send back access token", async () => {
-  const { context } = await createTestRenderer({
+  const { sendSpy } = await createTestRenderer({
     resolvers: {
       Query: {
         viewer: () =>
@@ -204,14 +217,46 @@ it("send back access token", async () => {
     },
   });
 
-  const postMessageMock = sinon.mock(context.postMessage);
-  postMessageMock
-    .expects("send")
-    .withArgs("setAccessToken", accessToken, window.opener)
-    .atLeast(1);
-
   // Wait till window is closed.
   await waitFor(() => expect(windowMock.closeStub.called).toBe(true));
 
-  postMessageMock.verify();
+  expect(
+    sendSpy.calledWithExactly(
+      "setAccessToken",
+      accessToken,
+      window.opener,
+      publisherOrigin
+    )
+  ).toBe(true);
+  expect(
+    sendSpy
+      .getCalls()
+      .some((call) => call.args[0] === "setAccessToken" && call.args[3] === "*")
+  ).toBe(false);
+});
+
+it("does not send the access token without a validated opener origin", async () => {
+  const { sendSpy, readOpenerOriginSpy } = await createTestRenderer(
+    {
+      resolvers: {
+        Query: {
+          viewer: () =>
+            pureMerge(viewer, {
+              email: "hans@test.com",
+              username: "hans",
+              profiles: [{ __typename: "LocalProfile" }],
+            }),
+        },
+      },
+    },
+    { authOpenerOrigin: null }
+  );
+
+  await waitFor(() =>
+    expect(readOpenerOriginSpy.calledWith("authOpenerOrigin")).toBe(true)
+  );
+  expect(windowMock.closeStub.called).toBe(false);
+  expect(
+    sendSpy.getCalls().some((call) => call.args[0] === "setAccessToken")
+  ).toBe(false);
 });
