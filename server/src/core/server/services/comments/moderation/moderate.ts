@@ -1,4 +1,5 @@
 import { ERROR_CODES } from "coral-common/common/lib/errors";
+import { getCommentEmbedRedisCacheKey } from "coral-server/app/middleware/cache";
 import { Config } from "coral-server/config";
 import { MongoContext } from "coral-server/data/context";
 import {
@@ -123,6 +124,15 @@ export default async function moderate(
   if (!action) {
     // TODO: wrap in better error?
     throw new Error("could not create moderation action");
+  }
+
+  // Drop any cached public comment-embed payload when status changes so a
+  // rejected comment cannot keep being served until TTL.
+  if (config.get("jsonp_response_cache")) {
+    const commentEmbedCacheKey = getCommentEmbedRedisCacheKey(input.commentID);
+    if (commentEmbedCacheKey) {
+      void redis.del(commentEmbedCacheKey);
+    }
   }
 
   // update the comment counts
