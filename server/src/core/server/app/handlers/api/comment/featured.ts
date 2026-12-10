@@ -85,28 +85,30 @@ export const featuredHander =
       ]);
 
       const response: FeaturedHandlerResponse = {
-        comments: comments.map((comment) => {
-          const revision = getLatestRevision(comment);
-          const story = stories.find(
-            (s) => s && !(s instanceof Error) && s.id === comment.storyID
-          );
-          const author = authors.find((a) => a && a.id === comment.authorID);
-          return {
-            id: comment.id,
-            body: revision.body,
-            createdAt: revision.createdAt,
-            story: {
-              id: comment.storyID,
-              title: story?.metadata?.title || null,
-              url: story?.url || null,
-              publishedAt: story?.metadata?.publishedAt || null,
-            },
-            author: {
-              id: comment.authorID,
-              username: author?.username || null,
-            },
-          };
-        }),
+        comments: comments
+          .filter((comment) => comment.revisions.length > 0)
+          .map((comment) => {
+            const revision = getLatestRevision(comment);
+            const story = stories.find(
+              (s) => s && !(s instanceof Error) && s.id === comment.storyID
+            );
+            const author = authors.find((a) => a && a.id === comment.authorID);
+            return {
+              id: comment.id,
+              body: revision.body,
+              createdAt: revision.createdAt,
+              story: {
+                id: comment.storyID,
+                title: story?.metadata?.title || null,
+                url: story?.url || null,
+                publishedAt: story?.metadata?.publishedAt || null,
+              },
+              author: {
+                id: comment.authorID,
+                username: author?.username || null,
+              },
+            };
+          }),
       };
       res.jsonp(response);
     } catch (err) {

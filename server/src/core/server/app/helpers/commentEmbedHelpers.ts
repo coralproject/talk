@@ -1,12 +1,25 @@
 import { createDateFormatter } from "coral-common/common/lib/date";
 import { sanitizeAndFindFormattingTags } from "coral-common/common/lib/helpers/sanitize";
 import { MongoContext } from "coral-server/data/context";
-import { Comment } from "coral-server/models/comment";
+import { Comment, hasPublishedStatus } from "coral-server/models/comment";
 import { Tenant } from "coral-server/models/tenant";
 import { retrieveUser } from "coral-server/models/user";
 
 import { AppOptions } from "..";
 import { createManifestLoader } from "./manifestLoader";
+
+/**
+ * canEmbedComment is true when a comment may be rendered by the public
+ * comment-embed and oEmbed endpoints. This matches GraphQL's anonymous
+ * Query.comment visibility: published statuses only, and a revision to render.
+ */
+export function canEmbedComment(
+  comment: Readonly<Comment> | null | undefined
+): comment is Readonly<Comment> {
+  return Boolean(
+    comment && hasPublishedStatus(comment) && comment.revisions.length > 0
+  );
+}
 
 export async function getCommentEmbedCSS(
   tenant: Tenant,
