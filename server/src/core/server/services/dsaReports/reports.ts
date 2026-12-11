@@ -10,6 +10,7 @@ import {
   DSAReportAdditionalInfoTooLongError,
   DSAReportLawBrokenTooLongError,
   StoryNotFoundError,
+  ValidationError,
 } from "coral-server/errors";
 import { CoralEventPublisherBroker } from "coral-server/events/publisher";
 import { Comment } from "coral-server/models/comment";
@@ -215,6 +216,17 @@ export async function makeDSAReportDecision(
     reportID,
   } = input;
 
+  const report = await retrieveDSAReport(mongo, tenant.id, reportID);
+  if (!report) {
+    throw new ValidationError(new Error("DSA report not found"));
+  }
+
+  if (report.commentID !== commentID) {
+    throw new ValidationError(
+      new Error("DSA report does not match the provided comment")
+    );
+  }
+
   if (!comment) {
     throw new CommentNotFoundError(commentID);
   }
@@ -270,8 +282,7 @@ export async function makeDSAReportDecision(
     }
   }
 
-  const report = await retrieveDSAReport(mongo, tenant.id, reportID);
-  if (report && report.userID) {
+  if (report.userID) {
     await notifications.create(tenant.id, tenant.locale, {
       targetUserID: report.userID,
       type: GQLNOTIFICATION_TYPE.DSA_REPORT_DECISION_MADE,

@@ -1,6 +1,8 @@
 import { AppOptions } from "coral-server/app";
 import { RequestLimiter } from "coral-server/app/request/limiter";
+import { UserForbiddenError } from "coral-server/errors";
 import { retrieveDSAReport } from "coral-server/models/dsaReport";
+import { canModerateUnscoped } from "coral-server/models/user/helpers";
 import { sendReportDownload } from "coral-server/services/dsaReports";
 import { RequestHandler, TenantCoralRequest } from "coral-server/types/express";
 
@@ -24,6 +26,20 @@ export const reportDownloadHandler = ({
   });
   return async (req, res, next) => {
     try {
+      if (!req.user || !canModerateUnscoped(req.user)) {
+        return next(
+          new UserForbiddenError(
+            "user cannot access unscoped resource as they are scoped",
+            req.originalUrl,
+            req.method,
+            req.user?.id,
+            undefined,
+            undefined,
+            true
+          )
+        );
+      }
+
       // Rate limit based on the IP address and user agent.
       await ipLimiter.test(req, req.ip);
 

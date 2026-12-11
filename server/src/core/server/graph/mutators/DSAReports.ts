@@ -21,7 +21,6 @@ import {
 export const DSAReports = (ctx: GraphContext) => ({
   createDSAReport: async ({
     commentID,
-    userID,
     lawBrokenDescription,
     additionalInformation,
     submissionID,
@@ -29,7 +28,7 @@ export const DSAReports = (ctx: GraphContext) => ({
   }: GQLCreateDSAReportInput) => {
     const report = await createDSAReport(ctx.mongo, ctx.tenant, {
       commentID,
-      userID,
+      userID: ctx.user?.id ?? null,
       lawBrokenDescription,
       additionalInformation,
       submissionID,
@@ -49,20 +48,29 @@ export const DSAReports = (ctx: GraphContext) => ({
       ctx.now
     );
   },
-  addDSAReportNote: ({ userID, body, reportID }: GQLAddDSAReportNoteInput) =>
-    addDSAReportNote(ctx.mongo, ctx.tenant, { userID, body, reportID }),
-  addDSAReportShare: ({ userID, reportID }: GQLAddDSAReportShareInput) =>
-    addDSAReportShare(ctx.mongo, ctx.tenant, { userID, reportID }),
+  addDSAReportNote: ({ body, reportID }: GQLAddDSAReportNoteInput) =>
+    addDSAReportNote(ctx.mongo, ctx.tenant, {
+      userID: ctx.user!.id,
+      body,
+      reportID,
+    }),
+  addDSAReportShare: ({ reportID }: GQLAddDSAReportShareInput) =>
+    addDSAReportShare(ctx.mongo, ctx.tenant, {
+      userID: ctx.user!.id,
+      reportID,
+    }),
   deleteDSAReportNote: ({ id, reportID }: GQLDeleteDSAReportNoteInput) =>
     deleteDSAReportNote(ctx.mongo, ctx.tenant, { id, reportID }),
   changeDSAReportStatus: ({
-    userID,
     status,
     reportID,
   }: GQLChangeDSAReportStatusInput) =>
-    changeDSAReportStatus(ctx.mongo, ctx.tenant, { userID, status, reportID }),
+    changeDSAReportStatus(ctx.mongo, ctx.tenant, {
+      userID: ctx.user!.id,
+      status,
+      reportID,
+    }),
   makeDSAReportDecision: async ({
-    userID,
     legality,
     legalGrounds,
     detailedExplanation,
@@ -83,7 +91,7 @@ export const DSAReports = (ctx: GraphContext) => ({
       ctx.tenant,
       await ctx.loaders.Comments.comment.load(commentID),
       {
-        userID,
+        userID: ctx.user!.id,
         legality,
         legalGrounds,
         detailedExplanation,
