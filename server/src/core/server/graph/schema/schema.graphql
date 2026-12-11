@@ -5561,6 +5561,7 @@ type Query {
     first: Int = 10 @constraint(max: 50)
     after: Cursor
   ): NotificationsConnection!
+    @auth(permit: [SUSPENDED, BANNED, PENDING_DELETION, WARNED])
 
   notificationCount(userID: ID!): Int
 

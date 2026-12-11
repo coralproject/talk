@@ -1,6 +1,6 @@
 import { defaultTo } from "lodash";
 
-import { UserNotFoundError } from "coral-server/errors";
+import { UserForbiddenError, UserNotFoundError } from "coral-server/errors";
 import { ACTION_TYPE } from "coral-server/models/action/comment";
 import { markLastSeenNotification } from "coral-server/models/notifications/notification";
 import {
@@ -77,6 +77,15 @@ export const Query: Required<GQLQueryTypeResolver<void>> = {
       },
     }),
   notifications: async (source, { ownerID, first, after }, ctx) => {
+    if (!ctx.user || ctx.user.id !== ownerID) {
+      throw new UserForbiddenError(
+        "user does not have permission to access notifications",
+        "notifications",
+        "query",
+        ctx.user?.id
+      );
+    }
+
     const user = await ctx.loaders.Users.user.load(ownerID);
     if (!user) {
       throw new UserNotFoundError(ownerID);
