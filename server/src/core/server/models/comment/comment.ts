@@ -1672,6 +1672,7 @@ export async function retrieveFeaturedComments(
     tenantID,
     siteID,
     "tags.type": GQLTAG.FEATURED,
+    status: { $in: PUBLISHED_STATUSES },
   };
   const results = await mongo
     .comments()

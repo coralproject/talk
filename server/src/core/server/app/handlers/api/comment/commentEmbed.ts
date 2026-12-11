@@ -4,6 +4,7 @@ import nunjucks from "nunjucks";
 
 import { AppOptions } from "coral-server/app";
 import {
+  canEmbedComment,
   getCommentEmbedCreatedAtFormatter,
   getCommentEmbedCSS,
   getCommentEmbedData,
@@ -12,6 +13,7 @@ import {
 import { validate } from "coral-server/app/request/body";
 import { constructTenantURL } from "coral-server/app/url";
 import {
+  Comment,
   retrieveComment,
   updateCommentEmbeddedAt,
 } from "coral-server/models/comment";
@@ -89,6 +91,20 @@ export const commentEmbedJSONPHandler =
         req.query
       );
 
+      let html = "";
+      let includesIframe = false;
+      let comment: Readonly<Comment> | null = null;
+      if (commentID) {
+        comment = await retrieveComment(mongo.comments(), tenant.id, commentID);
+
+        // Unpublished comments (rejected, premod, withheld) must not be
+        // rendered on these unauthenticated endpoints.
+        if (!canEmbedComment(comment)) {
+          res.sendStatus(404);
+          return;
+        }
+      }
+
       const {
         customFontsCSSURL,
         customCSSURL,
@@ -101,20 +117,7 @@ export const commentEmbedJSONPHandler =
 
       const formatter = getCommentEmbedCreatedAtFormatter(tenant);
 
-      let html = "";
-      let includesIframe = false;
-      if (commentID) {
-        const comment = await retrieveComment(
-          mongo.comments(),
-          tenant.id,
-          commentID
-        );
-
-        if (!comment) {
-          res.sendStatus(404);
-          return;
-        }
-
+      if (comment) {
         const story = await retrieveStory(mongo, tenant.id, comment.storyID);
         const commentPermalinkURL = `${story?.url}?commentID=${commentID}`;
 

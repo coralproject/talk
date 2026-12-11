@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback } from "react";
 import { graphql } from "react-relay";
 
-import { urls } from "coral-framework/helpers";
+import { buildEmbedAuthURL } from "coral-framework/helpers";
 import { useCoralContext } from "coral-framework/lib/bootstrap";
 import {
   useLocal,
@@ -35,7 +35,7 @@ const ChangePasswordContainer: FunctionComponent<Props> = ({ settings }) => {
       }
     }
   `);
-  const { rootURL } = useCoralContext();
+  const { rootURL, window: contextWindow } = useCoralContext();
   const setAuthPopupState = useMutation(SetAuthPopupStateMutation);
   const showAuthPopup = useMutation(ShowAuthPopupMutation);
   const onResetPassword = useCallback(() => {
@@ -55,7 +55,7 @@ const ChangePasswordContainer: FunctionComponent<Props> = ({ settings }) => {
   return (
     <>
       <Popup
-        href={`${rootURL}${urls.embed.auth}?view=${view}`}
+        href={buildEmbedAuthURL(rootURL, view, contextWindow.location.origin)}
         title="Coral Auth"
         open={open}
         focus={focus}

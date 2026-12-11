@@ -1,4 +1,4 @@
-export default {
+const urls = {
   admin: {
     moderate: "/admin/moderate",
     moderationPhases: "/admin/configure/moderation/phases",
@@ -15,3 +15,22 @@ export default {
     deleteAccount: "/embed/deleteAccount",
   },
 };
+
+/**
+ * buildEmbedAuthURL includes the opener origin so `/embed/auth` can validate
+ * it server-side and use it as the postMessage targetOrigin.
+ */
+export function buildEmbedAuthURL(
+  rootURL: string,
+  view: string | null | undefined,
+  openerOrigin: string
+) {
+  const params = new URLSearchParams();
+  if (view) {
+    params.set("view", view);
+  }
+  params.set("origin", openerOrigin);
+  return `${rootURL}${urls.embed.auth}?${params.toString()}`;
+}
+
+export default urls;
