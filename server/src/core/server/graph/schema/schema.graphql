@@ -5546,12 +5546,12 @@ type Query {
     orderBy: REPORT_SORT = CREATED_AT_DESC
     status: [DSAREPORT_STATUS_FILTER!]
     query: String
-  ): DSAReportsConnection! @auth(roles: [ADMIN, MODERATOR])
+  ): DSAReportsConnection! @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   dsaReport returns a specific dsaReport.
   """
-  dsaReport(id: ID!): DSAReport
+  dsaReport(id: ID!): DSAReport @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   notifications will return a list of notifications for an ownerID.
@@ -11383,11 +11383,13 @@ type Mutation {
   addDSAReportNote adds a note to the history for a DSAReport
   """
   addDSAReportNote(input: AddDSAReportNoteInput!): AddDSAReportNotePayload!
+    @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   addDSAReportShare adds that the report was downloaded and shared to the history for a DSAReport
   """
   addDSAReportShare(input: AddDSAReportShareInput!): AddDSAReportSharePayload!
+    @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   deleteDSAReportNote deletes a note from the history for a DSAReport
@@ -11395,6 +11397,7 @@ type Mutation {
   deleteDSAReportNote(
     input: DeleteDSAReportNoteInput!
   ): DeleteDSAReportNotePayload!
+    @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   changeDSAReportStatus changes the status of a DSAReport and adds the status change to the history for a DSAReport
@@ -11402,6 +11405,7 @@ type Mutation {
   changeDSAReportStatus(
     input: ChangeDSAReportStatusInput!
   ): ChangeDSAReportStatusPayload!
+    @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   makeDSAReportDecision makes a legality decision for a DSAReport and adds the decision to the history for a DSAReport
@@ -11409,6 +11413,7 @@ type Mutation {
   makeDSAReportDecision(
     input: MakeDSAReportDecisionInput!
   ): MakeDSAReportDecisionPayload!
+    @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 }
 
 ##################
