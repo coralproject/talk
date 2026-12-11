@@ -1147,6 +1147,14 @@ export async function promoteMember(
   }
 
   ensureValidMembershipUpdate(viewer, user, siteIDs);
+  if (isSiteModerationScoped(viewer.moderationScopes) && siteIDs.length === 0) {
+    throw new UserForbiddenError(
+      "Site moderators must provide at least one site ID",
+      user.id,
+      "promoteMember",
+      viewer.id
+    );
+  }
   const isPromotion =
     user.role === GQLUSER_ROLE.COMMENTER ||
     user.role === GQLUSER_ROLE.MEMBER ||
@@ -2072,6 +2080,8 @@ export async function removePremod(
     throw new UserNotFoundError(userID);
   }
 
+  ensureCanModerateTargetUser(moderator, targetUser, "removePremod");
+
   // Check to see if the User is currently suspended.
   const premodStatus = consolidateUserPremodStatus(targetUser.status.premod);
   if (!premodStatus.active) {
@@ -2162,6 +2172,8 @@ export async function removeWarning(
   if (!targetUser) {
     throw new UserNotFoundError(userID);
   }
+
+  ensureCanModerateTargetUser(moderator, targetUser, "removeWarning");
 
   // Check to see if the User is currently warned.
   const warningStatus = consolidateUserWarningStatus(targetUser.status.warning);
@@ -2376,6 +2388,8 @@ export async function removeSuspension(
   if (!targetUser) {
     throw new UserNotFoundError(userID);
   }
+
+  ensureCanModerateTargetUser(user, targetUser, "removeSuspension");
 
   // Check to see if the User is currently suspended.
   const suspended = consolidateUserSuspensionStatus(

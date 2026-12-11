@@ -25,6 +25,9 @@ import {
 import {
   ban,
   premod,
+  removePremod,
+  removeSuspension,
+  removeWarning,
   sendModMessage,
   suspend,
   updateMembershipScopes,
@@ -650,6 +653,23 @@ describe("promote/demoteMember", () => {
       demoteMember(mongo, tenant, emptyScopedMod, promotedMember.id, [siteA.id])
     ).rejects.toThrow(UserForbiddenError);
   });
+
+  it("rejects promoteMember with empty siteIDs for site-scoped moderators", async () => {
+    /* eslint-disable-next-line */
+    const userService = require("coral-server/models/user");
+    const commenterUser = createUserFixture({
+      tenantID,
+      role: GQLUSER_ROLE.COMMENTER,
+    });
+
+    userService.retrieveUser.mockResolvedValueOnce(commenterUser);
+    await expect(
+      promoteMember(mongo, tenant, siteABMod, commenterUser.id, [])
+    ).rejects.toThrow(UserForbiddenError);
+
+    expect(userService.mergeUserMembershipScopes).not.toHaveBeenCalled();
+    expect(userService.updateUserRole).not.toHaveBeenCalled();
+  });
 });
 
 describe("ban", () => {
@@ -1037,6 +1057,76 @@ describe("suspend, warn, premod, and sendModMessage target checks", () => {
     ).resolves.toEqual(commenter);
     await expect(
       sendModMessage(mongo, tenant, siteAMod, commenter.id, "msg")
+    ).resolves.toEqual(commenter);
+  });
+
+  it("rejects removePremod, removeWarning, and removeSuspension on admin, self, or org moderator by site moderator", async () => {
+    userService.consolidateUserPremodStatus.mockReturnValue({ active: true });
+    userService.consolidateUserWarningStatus.mockReturnValue({ active: true });
+    userService.consolidateUserSuspensionStatus.mockReturnValue({
+      active: true,
+    });
+
+    // Targeting ADMIN
+    userService.retrieveUser.mockResolvedValue(admin);
+    await expect(
+      removePremod(mongo, cache, tenant, orgMod, admin.id)
+    ).rejects.toThrow(UserForbiddenError);
+    await expect(
+      removeWarning(mongo, cache, tenant, orgMod, admin.id)
+    ).rejects.toThrow(UserForbiddenError);
+    await expect(
+      removeSuspension(mongo, cache, tenant, orgMod, admin.id)
+    ).rejects.toThrow(UserForbiddenError);
+
+    // Premodded moderator attempting to lift their own premod (and self for warning/suspension)
+    userService.retrieveUser.mockResolvedValue(siteAMod);
+    await expect(
+      removePremod(mongo, cache, tenant, siteAMod, siteAMod.id)
+    ).rejects.toThrow(UserForbiddenError);
+    await expect(
+      removeWarning(mongo, cache, tenant, siteAMod, siteAMod.id)
+    ).rejects.toThrow(UserForbiddenError);
+    await expect(
+      removeSuspension(mongo, cache, tenant, siteAMod, siteAMod.id)
+    ).rejects.toThrow(UserForbiddenError);
+
+    // Site-scoped moderator attempting to lift actions on an org moderator
+    userService.retrieveUser.mockResolvedValue(orgMod);
+    await expect(
+      removePremod(mongo, cache, tenant, siteAMod, orgMod.id)
+    ).rejects.toThrow(UserForbiddenError);
+    await expect(
+      removeWarning(mongo, cache, tenant, siteAMod, orgMod.id)
+    ).rejects.toThrow(UserForbiddenError);
+    await expect(
+      removeSuspension(mongo, cache, tenant, siteAMod, orgMod.id)
+    ).rejects.toThrow(UserForbiddenError);
+
+    expect(userService.removeUserPremod).not.toHaveBeenCalled();
+    expect(userService.removeUserWarning).not.toHaveBeenCalled();
+    expect(userService.removeActiveUserSuspensions).not.toHaveBeenCalled();
+  });
+
+  it("allows site moderator to remove premod, warning, and suspension on a commenter", async () => {
+    userService.consolidateUserPremodStatus.mockReturnValue({ active: true });
+    userService.consolidateUserWarningStatus.mockReturnValue({ active: true });
+    userService.consolidateUserSuspensionStatus.mockReturnValue({
+      active: true,
+    });
+    userService.retrieveUser.mockResolvedValue(commenter);
+    userService.removeUserPremod.mockResolvedValue(commenter);
+    userService.removeUserWarning.mockResolvedValue(commenter);
+    userService.removeActiveUserSuspensions.mockResolvedValue(commenter);
+
+    await expect(
+      removePremod(mongo, cache, tenant, siteAMod, commenter.id)
+    ).resolves.toEqual(commenter);
+    await expect(
+      removeWarning(mongo, cache, tenant, siteAMod, commenter.id)
+    ).resolves.toEqual(commenter);
+    await expect(
+      removeSuspension(mongo, cache, tenant, siteAMod, commenter.id)
     ).resolves.toEqual(commenter);
   });
 });
