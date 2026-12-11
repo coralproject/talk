@@ -5,17 +5,46 @@ import { Request, Response } from "express";
 import { REDIRECT_TO_PARAM } from "coral-common/common/lib/constants";
 
 const COOKIE_NAME = "oauth2:state";
+const SENTINEL_ORIGIN = "https://coral.invalid";
 
 export interface StateData {
   redirectTo: string;
+}
+
+export function validateRedirectTo(redirectTo: unknown): string {
+  if (typeof redirectTo !== "string" || redirectTo.length === 0) {
+    throw new Error("invalid redirect parameter");
+  }
+
+  // eslint-disable-next-line no-control-regex
+  if (/[\x00-\x1f\x7f\\#]/.test(redirectTo) || !/^\/(?!\/)/.test(redirectTo)) {
+    throw new Error("invalid redirect parameter");
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(redirectTo, SENTINEL_ORIGIN);
+  } catch {
+    throw new Error("invalid redirect parameter");
+  }
+
+  if (
+    parsed.origin !== SENTINEL_ORIGIN ||
+    !parsed.pathname.startsWith("/") ||
+    parsed.pathname.startsWith("//")
+  ) {
+    throw new Error("invalid redirect parameter");
+  }
+
+  return `${parsed.pathname}${parsed.search}`;
 }
 
 function createState(data: StateData) {
   const key = crypto
     .randomBytes(12)
     .toString("base64")
-    .replace("+", "-")
-    .replace("/", "_");
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_");
 
   const state = JSON.stringify({ [key]: data });
 
@@ -28,21 +57,15 @@ export function storeState(
   secure: boolean
 ): string {
   // Unpack the redirection.
-  const { [REDIRECT_TO_PARAM]: redirectTo } = req.query;
-  if (
-    !redirectTo ||
-    typeof redirectTo !== "string" ||
-    // Do not allow absolute urls to be used.
-    /\/\//.test(redirectTo)
-  ) {
-    throw new Error("invalid redirect parameter");
-  }
+  const { [REDIRECT_TO_PARAM]: rawRedirectTo } = req.query;
+  const redirectTo = validateRedirectTo(rawRedirectTo);
 
   const { state, key } = createState({ redirectTo });
 
   res.cookie(COOKIE_NAME, state, {
     httpOnly: true,
     secure,
+    sameSite: "lax",
   });
 
   return key;
@@ -68,6 +91,7 @@ export function verifyState(req: Request, res: Response, secure: boolean) {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     secure,
+    sameSite: "lax",
   });
 
   let state: Partial<Record<string, StateData>>;
@@ -92,5 +116,10 @@ export function verifyState(req: Request, res: Response, secure: boolean) {
     throw new Error("state mismatch");
   }
 
-  return data;
+  const redirectTo = validateRedirectTo(data.redirectTo);
+
+  return {
+    ...data,
+    redirectTo,
+  };
 }
