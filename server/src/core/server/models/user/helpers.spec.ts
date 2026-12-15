@@ -1,6 +1,13 @@
 import { v1 as uuid } from "uuid";
 
-import { getLocalProfile, hasLocalProfile } from "./helpers";
+import { GQLUSER_ROLE } from "coral-server/graph/schema/__generated__/types";
+
+import {
+  canModerate,
+  canModerateUnscoped,
+  getLocalProfile,
+  hasLocalProfile,
+} from "./helpers";
 import { LocalProfile, SSOProfile } from "./user";
 
 const localProfile: LocalProfile = {
@@ -54,4 +61,44 @@ it("will return false when the profile does not exist with an email specified", 
   expect(
     hasLocalProfile({ profiles: [ssoProfile] }, "max@email.com")
   ).toBeFalsy();
+});
+
+describe("canModerate", () => {
+  it("allows admins and unscoped moderators", () => {
+    expect(
+      canModerate({ role: GQLUSER_ROLE.ADMIN }, { siteID: "site-a" })
+    ).toBe(true);
+    expect(
+      canModerate(
+        { role: GQLUSER_ROLE.MODERATOR, moderationScopes: { scoped: false } },
+        { siteID: "site-a" }
+      )
+    ).toBe(true);
+  });
+
+  it("enforces site scopes for scoped moderators", () => {
+    const scopedMod = {
+      role: GQLUSER_ROLE.MODERATOR,
+      moderationScopes: { scoped: true, siteIDs: ["site-a"] },
+    };
+    expect(canModerate(scopedMod, { siteID: "site-a" })).toBe(true);
+    expect(canModerate(scopedMod, { siteID: "site-b" })).toBe(false);
+    expect(canModerate(scopedMod, { siteID: null })).toBe(false);
+  });
+
+  it("fails closed when a scoped moderator has empty siteIDs", () => {
+    const emptyScopedMod = {
+      role: GQLUSER_ROLE.MODERATOR,
+      moderationScopes: { scoped: true, siteIDs: [] },
+    };
+    expect(canModerate(emptyScopedMod, { siteID: "site-a" })).toBe(false);
+    expect(canModerate(emptyScopedMod, {})).toBe(false);
+    expect(canModerateUnscoped(emptyScopedMod)).toBe(false);
+  });
+
+  it("rejects non-moderator roles", () => {
+    expect(
+      canModerate({ role: GQLUSER_ROLE.COMMENTER }, { siteID: "site-a" })
+    ).toBe(false);
+  });
 });

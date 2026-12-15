@@ -95,11 +95,8 @@ export function canModerate(
   // specific sites, then ensure they can moderate _this_ siteID.
   if (
     user.role === GQLUSER_ROLE.MODERATOR &&
-    user.moderationScopes &&
-    siteID &&
-    user.moderationScopes.siteIDs &&
-    user.moderationScopes.siteIDs.length > 0 &&
-    !user.moderationScopes.siteIDs.includes(siteID)
+    isSiteModerationScoped(user.moderationScopes) &&
+    (!siteID || !user.moderationScopes.siteIDs?.includes(siteID))
   ) {
     return false;
   }

@@ -11020,7 +11020,8 @@ type Mutation {
   """
   updateUserMembershipScopes(
     input: UpdateUserMembershipScopesInput!
-  ): UpdateUserMembershipScopesPayload! @auth(roles: [ADMIN, MODERATOR])
+  ): UpdateUserMembershipScopesPayload!
+    @auth(roles: [ADMIN, MODERATOR], unscoped: true)
 
   """
   banUser will ban a specific User from interacting with Comments.

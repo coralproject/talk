@@ -183,6 +183,7 @@ const UserStatusChange: FunctionComponent<Props> = ({
             <Localized id="community-userStatus-message">
               <DropdownButton
                 className={styles.dropdownButton}
+                disabled={viewerIsScoped && userIsOrgModerator}
                 onClick={() => {
                   if (onModMessage) {
                     onModMessage();
