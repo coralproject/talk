@@ -1,5 +1,5 @@
 import cookie from "cookie";
-import { Request, Response } from "express";
+import express, { Request, Response } from "express";
 
 import { REDIRECT_TO_PARAM } from "coral-common/common/lib/constants";
 
@@ -13,6 +13,23 @@ function createMockResponse() {
     cookie: jest.Mock;
     clearCookie: jest.Mock;
   };
+}
+
+function createExpressResponse() {
+  const headers: Record<string, string | string[]> = {};
+  const res = Object.create(express.response) as Response;
+  res.req = {} as Request;
+  res.append = jest.fn((field: string, val: string | string[]) => {
+    const key = field.toLowerCase();
+    const prev = headers[key];
+    headers[key] = prev
+      ? Array.isArray(prev)
+        ? prev.concat(val)
+        : [prev, ...(Array.isArray(val) ? val : [val])]
+      : val;
+    return res;
+  });
+  return { res, headers };
 }
 
 describe("validateRedirectTo", () => {
@@ -70,7 +87,7 @@ describe("storeState and verifyState", () => {
     expect(res.cookie).toHaveBeenCalledTimes(1);
     const [cookieName, cookieValue, cookieOptions] = res.cookie.mock
       .calls[0] as [string, string, Record<string, unknown>];
-    expect(cookieName).toBe("oauth2:state");
+    expect(cookieName).toBe("oauth2_state");
     expect(cookieOptions).toEqual({
       httpOnly: true,
       secure: true,
@@ -90,7 +107,7 @@ describe("storeState and verifyState", () => {
 
     const data = verifyState(verifyReq, verifyRes, true);
     expect(data).toEqual({ redirectTo: "/embed/auth?tab=signin" });
-    expect(verifyRes.clearCookie).toHaveBeenCalledWith("oauth2:state", {
+    expect(verifyRes.clearCookie).toHaveBeenCalledWith("oauth2_state", {
       httpOnly: true,
       secure: true,
       sameSite: "lax",
@@ -115,7 +132,7 @@ describe("storeState and verifyState", () => {
     });
     const req = {
       headers: {
-        cookie: cookie.serialize("oauth2:state", stateValue),
+        cookie: cookie.serialize("oauth2_state", stateValue),
       },
       query: { state: "nonce123" },
     } as unknown as Request;
@@ -124,10 +141,37 @@ describe("storeState and verifyState", () => {
     expect(() => verifyState(req, res, false)).toThrow(
       "invalid redirect parameter"
     );
-    expect(res.clearCookie).toHaveBeenCalledWith("oauth2:state", {
+    expect(res.clearCookie).toHaveBeenCalledWith("oauth2_state", {
       httpOnly: true,
       secure: false,
       sameSite: "lax",
     });
+  });
+});
+
+describe("oauth2 state cookie", () => {
+  it("uses a cookie name accepted by express/cookie serialization and round-trips", () => {
+    const storeReq = {
+      query: { [REDIRECT_TO_PARAM]: "/admin" },
+    } as unknown as Request;
+    const { res: storeRes, headers: storeHeaders } = createExpressResponse();
+
+    const key = storeState(storeReq, storeRes, true);
+    const setCookie = storeHeaders["set-cookie"];
+    expect(typeof setCookie).toBe("string");
+    expect(setCookie).toMatch(/^oauth2_state=/);
+    expect(setCookie).toContain("HttpOnly");
+    expect(setCookie).toContain("Secure");
+
+    const cookiePair = (setCookie as string).split(";")[0];
+    const verifyReq = {
+      headers: { cookie: cookiePair },
+      query: { state: key },
+    } as unknown as Request;
+    const { res: verifyRes, headers: verifyHeaders } = createExpressResponse();
+
+    const data = verifyState(verifyReq, verifyRes, true);
+    expect(data).toEqual({ redirectTo: "/admin" });
+    expect(verifyHeaders["set-cookie"]).toMatch(/^oauth2_state=;/);
   });
 });
