@@ -4,7 +4,7 @@ import { Request, Response } from "express";
 
 import { REDIRECT_TO_PARAM } from "coral-common/common/lib/constants";
 
-const COOKIE_NAME = "oauth2:state";
+const COOKIE_NAME = "oauth2_state";
 const SENTINEL_ORIGIN = "https://coral.invalid";
 
 export interface StateData {
