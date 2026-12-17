@@ -1118,10 +1118,10 @@ function ensureValidMembershipUpdate(
   user: User,
   siteIDs: string[]
 ) {
-  const viewerIsScoped = !!viewer.moderationScopes?.siteIDs?.length;
-  if (viewerIsScoped) {
+  if (isSiteModerationScoped(viewer.moderationScopes)) {
+    const allowedSiteIDs = viewer.moderationScopes.siteIDs ?? [];
     const outOfScopeSiteIDs = siteIDs.filter(
-      (id) => !viewer.moderationScopes?.siteIDs?.includes(id)
+      (id) => !allowedSiteIDs.includes(id)
     );
     if (outOfScopeSiteIDs.length > 0) {
       throw new UserForbiddenError(
@@ -1147,10 +1147,18 @@ export async function promoteMember(
   }
 
   ensureValidMembershipUpdate(viewer, user, siteIDs);
+  if (isSiteModerationScoped(viewer.moderationScopes) && siteIDs.length === 0) {
+    throw new UserForbiddenError(
+      "Site moderators must provide at least one site ID",
+      user.id,
+      "promoteMember",
+      viewer.id
+    );
+  }
   const isPromotion =
     user.role === GQLUSER_ROLE.COMMENTER ||
-    user.role === GQLUSER_ROLE.STAFF ||
-    user.role === GQLUSER_ROLE.MEMBER;
+    user.role === GQLUSER_ROLE.MEMBER ||
+    (viewer.role === GQLUSER_ROLE.ADMIN && user.role === GQLUSER_ROLE.STAFF);
 
   if (!isPromotion) {
     throw new Error("Invalid member promotion");
@@ -1183,9 +1191,27 @@ export async function demoteMember(
   userID: string,
   siteIDs: string[]
 ) {
+  if (viewer.id === userID) {
+    throw new UserForbiddenError(
+      "Cannot demote yourself",
+      "user",
+      "demoteMember",
+      viewer.id
+    );
+  }
+
   const user = await retrieveUser(mongo, tenant.id, userID);
   if (!user) {
     throw new UserNotFoundError(userID);
+  }
+
+  if (user.role !== GQLUSER_ROLE.MEMBER) {
+    throw new UserForbiddenError(
+      "User is not a member",
+      "user",
+      "demoteMember",
+      viewer.id
+    );
   }
 
   ensureValidMembershipUpdate(viewer, user, siteIDs);
@@ -1263,6 +1289,40 @@ export async function updateMembershipScopes(
   userID: string,
   membershipScopes: string[]
 ) {
+  if (
+    viewer.role !== GQLUSER_ROLE.ADMIN &&
+    (viewer.role !== GQLUSER_ROLE.MODERATOR ||
+      isSiteModerationScoped(viewer.moderationScopes))
+  ) {
+    throw new UserForbiddenError(
+      "User not authorized to update membership scopes",
+      "user",
+      "updateMembershipScopes",
+      viewer.id
+    );
+  }
+  if (viewer.id === userID) {
+    throw new UserForbiddenError(
+      "Cannot update your own membership scopes",
+      "user",
+      "updateMembershipScopes",
+      viewer.id
+    );
+  }
+
+  const targetUser = await retrieveUser(mongo, tenant.id, userID);
+  if (!targetUser) {
+    throw new UserNotFoundError(userID);
+  }
+  if (targetUser.role !== GQLUSER_ROLE.MEMBER) {
+    throw new UserForbiddenError(
+      "User is not a member",
+      "user",
+      "updateMembershipScopes",
+      viewer.id
+    );
+  }
+
   const sites = await retrieveManySites(mongo, tenant.id, membershipScopes);
   if (sites.some((s) => s === null)) {
     throw new Error("Some of the provided site ids did not exist");
@@ -1532,13 +1592,20 @@ export async function ban(
     throw new UserNotFoundError(userID);
   }
 
+  if (targetUser.role === GQLUSER_ROLE.ADMIN || targetUser.id === banner.id) {
+    throw new UserForbiddenError(
+      "User cannot be banned",
+      "user",
+      "ban",
+      banner.id
+    );
+  }
+
   // site moderators must provide at least one site ID to ban the user on
   // otherwise, they would be performing an organization wide ban.
   const bannerIsSiteMod =
     banner.role === GQLUSER_ROLE.MODERATOR &&
-    banner.moderationScopes &&
-    banner.moderationScopes.siteIDs &&
-    banner.moderationScopes.siteIDs.length !== 0;
+    isSiteModerationScoped(banner.moderationScopes);
 
   // used to determine whether to send another ban email notification or not
   let alreadyBanned = false;
@@ -1569,34 +1636,45 @@ export async function ban(
   if (bannerIsSiteMod) {
     // ensure they've provided at least one site ID
     if (!siteIDs || siteIDs.length === 0) {
-      throw new Error(
-        "site moderators must provide at least one site ID to ban"
+      throw new UserForbiddenError(
+        "site moderators must provide at least one site ID to ban",
+        "user",
+        "ban",
+        banner.id
       );
     }
+
+    const allowedSiteIDs = banner.moderationScopes?.siteIDs ?? [];
+    const notAllowedBans = siteIDs.filter(
+      (siteID) => !allowedSiteIDs.includes(siteID)
+    );
+    if (notAllowedBans.length > 0) {
+      throw new UserForbiddenError(
+        "Site moderator not authorized to ban user on site",
+        "user",
+        "ban",
+        banner.id
+      );
+    }
+  }
+
+  if (
+    siteIDs &&
+    siteIDs.length > 0 &&
+    targetUser.role === GQLUSER_ROLE.MODERATOR
+  ) {
     // make sure org moderators aren't site banned
-    if (
-      targetUser.role === GQLUSER_ROLE.MODERATOR &&
-      !targetUser.moderationScopes?.scoped
-    ) {
+    if (!isSiteModerationScoped(targetUser.moderationScopes)) {
       throw new ModeratorCannotBeBannedOnSiteError();
     }
 
-    // a site moderator cannot ban another site moderator with privileges for one of
-    // the site ids they are trying to ban against.
-    if (
-      targetUser.role === GQLUSER_ROLE.MODERATOR &&
-      targetUser.moderationScopes &&
-      targetUser.moderationScopes.siteIDs &&
-      targetUser.moderationScopes.siteIDs.length !== 0
-    ) {
-      const siteIDInModScopes = targetUser.moderationScopes.siteIDs.some(
-        (site) => {
-          return siteIDs.includes(site);
-        }
-      );
-      if (siteIDInModScopes) {
-        throw new ModeratorCannotBeBannedOnSiteError();
-      }
+    // a moderator cannot be site banned on a site they moderate
+    const targetModSiteIDs = targetUser.moderationScopes.siteIDs ?? [];
+    const siteIDInModScopes = targetModSiteIDs.some((site) =>
+      siteIDs.includes(site)
+    );
+    if (siteIDInModScopes) {
+      throw new ModeratorCannotBeBannedOnSiteError();
     }
   }
 
@@ -1751,8 +1829,11 @@ export async function updateUserBan(
     );
   }
   // if scoped, make sure sites are in scope
-  const scopedSites = banner.moderationScopes?.siteIDs;
-  if (scopedSites && scopedSites.length > 0) {
+  if (
+    banner.role === GQLUSER_ROLE.MODERATOR &&
+    isSiteModerationScoped(banner.moderationScopes)
+  ) {
+    const scopedSites = banner.moderationScopes.siteIDs ?? [];
     const notAllowedBans = banSiteIDs?.filter(
       (siteID) => !scopedSites.includes(siteID)
     );
@@ -1760,7 +1841,8 @@ export async function updateUserBan(
       throw new UserForbiddenError(
         "Site moderator not authorized to ban user on site",
         "userBan",
-        "update"
+        "update",
+        banner.id
       );
     }
 
@@ -1772,7 +1854,7 @@ export async function updateUserBan(
         "Site moderator not authorized to unban user on site",
         "userBan",
         "update",
-        userID
+        banner.id
       );
     }
   }
@@ -1792,14 +1874,26 @@ export async function updateUserBan(
     throw new UserNotFoundError(userID);
   }
 
-  // If targetUser is a moderator, throw an error if any of the
-  // sites in banSiteIDs are also in their moderation scopes
-  if (targetUser.role === GQLUSER_ROLE.MODERATOR) {
-    const moderationScopes = targetUser.moderationScopes?.siteIDs;
-    const moderatorSiteInBanSiteIDs = banSiteIDs?.filter((bsi) =>
-      moderationScopes?.includes(bsi)
+  if (targetUser.role === GQLUSER_ROLE.ADMIN || targetUser.id === banner.id) {
+    throw new UserForbiddenError(
+      "User cannot be banned",
+      "userBan",
+      "update",
+      banner.id
     );
-    if (moderatorSiteInBanSiteIDs && moderatorSiteInBanSiteIDs.length > 0) {
+  }
+
+  // If targetUser is a moderator, reject banning org moderators or banning
+  // site moderators on sites in their moderation scopes
+  if (targetUser.role === GQLUSER_ROLE.MODERATOR && banSiteIDs?.length) {
+    if (!isSiteModerationScoped(targetUser.moderationScopes)) {
+      throw new ModeratorCannotBeBannedOnSiteError();
+    }
+    const moderationScopes = targetUser.moderationScopes.siteIDs ?? [];
+    const moderatorSiteInBanSiteIDs = banSiteIDs.filter((bsi) =>
+      moderationScopes.includes(bsi)
+    );
+    if (moderatorSiteInBanSiteIDs.length > 0) {
       throw new ModeratorCannotBeBannedOnSiteError();
     }
   }
@@ -1883,6 +1977,45 @@ export async function updateUserBan(
   return user;
 }
 
+function ensureCanModerateTargetUser(
+  actor: User | null,
+  targetUser: User,
+  operation: string
+) {
+  if (targetUser.role === GQLUSER_ROLE.ADMIN) {
+    throw new UserForbiddenError(
+      "Cannot perform moderation action on an admin",
+      "user",
+      operation,
+      actor?.id
+    );
+  }
+
+  if (actor && targetUser.id === actor.id) {
+    throw new UserForbiddenError(
+      "Cannot perform moderation action on yourself",
+      "user",
+      operation,
+      actor.id
+    );
+  }
+
+  if (
+    actor &&
+    actor.role === GQLUSER_ROLE.MODERATOR &&
+    isSiteModerationScoped(actor.moderationScopes) &&
+    targetUser.role === GQLUSER_ROLE.MODERATOR &&
+    !isSiteModerationScoped(targetUser.moderationScopes)
+  ) {
+    throw new UserForbiddenError(
+      "Site moderators cannot perform moderation actions on organization moderators",
+      "user",
+      operation,
+      actor.id
+    );
+  }
+}
+
 /**
  * premod will premod a specific user.
  * @param mongo mongo database to interact with
@@ -1906,6 +2039,8 @@ export async function premod(
   if (!targetUser) {
     throw new UserNotFoundError(userID);
   }
+
+  ensureCanModerateTargetUser(moderator, targetUser, "premod");
 
   // Check to see if the User is currently banned.
   const premodStatus = consolidateUserPremodStatus(targetUser.status.premod);
@@ -1944,6 +2079,8 @@ export async function removePremod(
   if (!targetUser) {
     throw new UserNotFoundError(userID);
   }
+
+  ensureCanModerateTargetUser(moderator, targetUser, "removePremod");
 
   // Check to see if the User is currently suspended.
   const premodStatus = consolidateUserPremodStatus(targetUser.status.premod);
@@ -1995,6 +2132,8 @@ export async function warn(
     throw new UserNotFoundError(userID);
   }
 
+  ensureCanModerateTargetUser(moderator, targetUser, "warn");
+
   // Check to see if the User is currently warned.
   const warningStatus = consolidateUserWarningStatus(targetUser.status.warning);
   if (warningStatus.active) {
@@ -2033,6 +2172,8 @@ export async function removeWarning(
   if (!targetUser) {
     throw new UserNotFoundError(userID);
   }
+
+  ensureCanModerateTargetUser(moderator, targetUser, "removeWarning");
 
   // Check to see if the User is currently warned.
   const warningStatus = consolidateUserWarningStatus(targetUser.status.warning);
@@ -2097,6 +2238,13 @@ export async function sendModMessage(
   message: string,
   now = new Date()
 ) {
+  const targetUser = await retrieveUser(mongo, tenant.id, userID);
+  if (!targetUser) {
+    throw new UserNotFoundError(userID);
+  }
+
+  ensureCanModerateTargetUser(moderator, targetUser, "sendModMessage");
+
   // Send moderation message to the user.
   return sendModMessageUser(
     mongo,
@@ -2173,6 +2321,8 @@ export async function suspend(
     throw new UserNotFoundError(userID);
   }
 
+  ensureCanModerateTargetUser(user, targetUser, "suspend");
+
   // Check to see if the User is currently suspended.
   const suspended = consolidateUserSuspensionStatus(
     targetUser.status.suspension,
@@ -2238,6 +2388,8 @@ export async function removeSuspension(
   if (!targetUser) {
     throw new UserNotFoundError(userID);
   }
+
+  ensureCanModerateTargetUser(user, targetUser, "removeSuspension");
 
   // Check to see if the User is currently suspended.
   const suspended = consolidateUserSuspensionStatus(

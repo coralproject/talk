@@ -3,7 +3,7 @@ import crypto from "crypto";
 import { Request, Response } from "express";
 import compare from "tsscmp";
 
-const COOKIE_NAME = "oidc:nonce";
+const COOKIE_NAME = "oidc_nonce";
 
 function createNonce() {
   return crypto
