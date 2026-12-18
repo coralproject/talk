@@ -85,7 +85,7 @@ Lint, test, generate, and build use the repo's own scripts (`scripts/generate.sh
 
 The VM image and boot `install` step are owned by the mounted
 `cloud-agent-env-node` repo (`.cursor/Dockerfile`, `.cursor/install-repos.sh`).
-Its install step still pins talk to pnpm 8 until a follow-up env PR. After
-that lands, boot matches this skill. Until then, source `scripts/env.sh` (or
-use `scripts/run.sh`) so installs use pnpm 10.34.9. No secrets are required
-for local development.
+Boot install pins talk to Node 24.22.2 and pnpm 10.34.9, matching this skill.
+Still source `scripts/env.sh` (or use `scripts/run.sh`) so later commands keep
+`$NVM_BIN` ahead of `/exec-daemon/node`. No secrets are required for local
+development.
